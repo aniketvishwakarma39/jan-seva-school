@@ -1,0 +1,1019 @@
+
+{% extends 'public/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+/* ===== DEVELOPER PORTFOLIO ===== */
+:root {
+    --gold: #e8b84b;
+    --gold-light: #ffd777;
+    --navy: #071426;
+    --navy2: #0d2039;
+    --white: #f7f9fc;
+    --muted: #a9b6c9;
+}
+
+body {
+    background: #071426;
+}
+
+.dev-page {
+    background: var(--navy);
+    color: var(--white);
+    overflow: hidden;
+    font-family: 'Manrope', sans-serif;
+}
+
+.dev-container {
+    width: min(1160px, 92%);
+    margin: auto;
+}
+
+.dev-section {
+    padding: 90px 0;
+}
+
+.dev-tag {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.dev-heading {
+    font-size: clamp(30px, 5vw, 45px);
+    font-weight: 900;
+    margin: 12px 0;
+}
+
+.dev-heading span {
+    color: var(--gold);
+}
+
+.dev-subtitle {
+    color: var(--muted);
+    max-width: 650px;
+    line-height: 1.8;
+}
+
+/* HERO */
+.dev-hero {
+    min-height: 690px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background:
+        radial-gradient(circle at 80% 35%, #17365b 0, transparent 38%),
+        linear-gradient(135deg, #071426, #0c1e34);
+    padding: 80px 0;
+}
+
+.dev-hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.dev-hello {
+    color: var(--gold);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.dev-name {
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.12;
+    font-weight: 900;
+    margin: 18px 0;
+}
+
+.dev-name span {
+    color: var(--gold);
+}
+
+.dev-role {
+    font-size: 19px;
+    color: #d5dfec;
+    font-weight: 700;
+}
+
+.dev-description {
+    color: var(--muted);
+    line-height: 1.9;
+    margin: 22px 0 30px;
+    max-width: 570px;
+}
+
+.dev-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.dev-socials a {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #34465d;
+    border-radius: 13px;
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.dev-socials a:hover {
+    background: var(--gold);
+    color: #071426;
+    transform: translateY(-5px);
+}
+
+.dev-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: var(--gold);
+    color: #071426;
+    padding: 14px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 900;
+    transition: .3s;
+    margin-top: 28px;
+}
+
+.dev-btn:hover {
+    background: var(--gold-light);
+    color: #071426;
+    transform: translateY(-3px);
+}
+
+.dev-outline-btn {
+    display: inline-flex;
+    padding: 13px 22px;
+    border: 1px solid #53647b;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    font-weight: 800;
+    margin: 28px 0 0 10px;
+}
+
+/* PROFILE IMAGE */
+.dev-image-area {
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.dev-image-border {
+    width: min(370px, 100%);
+    aspect-ratio: 4 / 5;
+    border-radius: 190px 190px 35px 35px;
+    padding: 8px;
+    background: linear-gradient(145deg, var(--gold), #7d612c, #e8b84b);
+    box-shadow: 0 25px 80px #0008;
+    position: relative;
+}
+
+.dev-profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 185px 185px 28px 28px;
+    background: #142b45;
+    display: block;
+}
+
+.dev-image-label {
+    position: absolute;
+    bottom: 30px;
+    left: -40px;
+    background: #142b45;
+    border: 1px solid #52647b;
+    padding: 15px 20px;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px #0007;
+}
+
+.dev-image-label strong {
+    color: var(--gold);
+    display: block;
+    font-size: 17px;
+}
+
+.dev-image-label small {
+    color: var(--muted);
+}
+
+/* STATS */
+.dev-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #10243d;
+    border: 1px solid #263c57;
+    border-radius: 20px;
+    margin-top: -35px;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.dev-stat {
+    text-align: center;
+    padding: 30px 15px;
+    border-right: 1px solid #34465d;
+}
+
+.dev-stat:last-child {
+    border: 0;
+}
+
+.dev-stat h3 {
+    font-size: 30px;
+    color: var(--gold);
+    font-weight: 900;
+    margin: 0;
+}
+
+.dev-stat p {
+    color: var(--muted);
+    margin: 7px 0 0;
+    font-size: 13px;
+}
+
+/* ABOUT */
+.dev-about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.dev-about-card {
+    padding: 30px;
+    background: #10243d;
+    border: 1px solid #293f5a;
+    border-radius: 20px;
+}
+
+.dev-about-card p {
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.dev-detail {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #30445e;
+    font-size: 14px;
+}
+
+.dev-detail span:first-child {
+    color: var(--muted);
+}
+
+.dev-detail strong {
+    text-align: right;
+}
+
+/* SKILLS */
+.dev-skills {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.dev-skill {
+    background: #10243d;
+    border: 1px solid #293f5a;
+    border-radius: 15px;
+    padding: 24px 18px;
+    transition: .3s;
+}
+
+.dev-skill:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+}
+
+.dev-skill .skill-icon {
+    font-size: 29px;
+    margin-bottom: 14px;
+}
+
+.dev-skill h4 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: var(--gold);
+}
+
+.dev-skill p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* PROJECT */
+.dev-project {
+    background: linear-gradient(135deg, #132d4b, #0e1e33);
+    border: 1px solid #40516a;
+    border-radius: 25px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+    margin-top: 35px;
+}
+
+.dev-project-logo {
+    min-height: 240px;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle, #304b70, #0b192b);
+    border-radius: 20px;
+    font-size: 75px;
+}
+
+.dev-project h3 {
+    font-size: 32px;
+    color: var(--gold);
+    margin: 10px 0;
+}
+
+.dev-project p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.dev-project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.dev-project-links a {
+    padding: 11px 17px;
+    border: 1px solid #60718a;
+    color: white;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.dev-project-links a:hover {
+    background: var(--gold);
+    color: #071426;
+}
+
+/* ACHIEVEMENTS */
+.dev-achievements {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.dev-achievement {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #10243d;
+    border: 1px solid #293f5a;
+    padding: 25px;
+    border-radius: 16px;
+}
+
+.dev-achievement-icon {
+    font-size: 35px;
+}
+
+.dev-achievement h4 {
+    margin: 0 0 6px;
+    color: var(--gold);
+}
+
+.dev-achievement p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* HOBBIES */
+.dev-hobbies {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.dev-hobby {
+    text-align: center;
+    padding: 30px 15px;
+    background: #10243d;
+    border: 1px solid #293f5a;
+    border-radius: 18px;
+    transition: .3s;
+}
+
+.dev-hobby:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+}
+
+.dev-hobby div {
+    font-size: 39px;
+    margin-bottom: 12px;
+}
+
+.dev-hobby h4 {
+    color: var(--gold);
+    margin: 0;
+}
+
+/* CONTACT */
+.dev-contact {
+    text-align: center;
+    background: linear-gradient(130deg, #142e4d, #0b192b);
+    border: 1px solid #354b67;
+    border-radius: 25px;
+    padding: 55px 20px;
+}
+
+.dev-contact p {
+    color: var(--muted);
+    max-width: 550px;
+    margin: 15px auto;
+    line-height: 1.8;
+}
+
+/* ANIMATION */
+.dev-reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s ease;
+}
+
+.dev-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    .dev-hero-grid,
+    .dev-about-grid,
+    .dev-project {
+        grid-template-columns: 1fr;
+    }
+
+    .dev-hero {
+        text-align: center;
+    }
+
+    .dev-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .dev-socials {
+        justify-content: center;
+    }
+
+    .dev-image-area {
+        grid-row: 1;
+    }
+
+    .dev-image-border {
+        width: 280px;
+    }
+
+    .dev-image-label {
+        left: -15px;
+    }
+
+    .dev-skills {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dev-hobbies {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .dev-section {
+        padding: 65px 0;
+    }
+
+    .dev-hero {
+        min-height: auto;
+        padding: 55px 0 75px;
+    }
+
+    .dev-name {
+        font-size: 43px;
+    }
+
+    .dev-role {
+        font-size: 16px;
+    }
+
+    .dev-image-border {
+        width: 235px;
+    }
+
+    .dev-stats {
+        grid-template-columns: 1fr;
+        margin-top: 20px;
+    }
+
+    .dev-stat {
+        border-right: 0;
+        border-bottom: 1px solid #34465d;
+        padding: 20px;
+    }
+
+    .dev-stat:last-child {
+        border-bottom: 0;
+    }
+
+    .dev-skills {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .dev-skill {
+        padding: 17px 12px;
+    }
+
+    .dev-achievements {
+        grid-template-columns: 1fr;
+    }
+
+    .dev-project {
+        padding: 20px;
+    }
+
+    .dev-outline-btn {
+        margin-left: 0;
+    }
+
+    .dev-hero .dev-btn,
+    .dev-hero .dev-outline-btn {
+        margin-top: 12px;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="dev-page">
+
+    <!-- HERO SECTION -->
+    <section class="dev-hero">
+        <div class="dev-container dev-hero-grid">
+
+            <div class="dev-hero-content dev-reveal">
+                <div class="dev-hello">HELLO, I'M</div>
+
+                <h1 class="dev-name">
+                    Aniket<br>
+                    <span>Vishwakarma.</span>
+                </h1>
+
+                <div class="dev-role">
+                    B.Tech AI & ML | Python Developer
+                </div>
+
+                <p class="dev-description">
+                    I love building things with code, exploring Artificial
+                    Intelligence and turning creative ideas into real-world
+                    projects. Always learning, building and growing.
+                </p>
+
+                <div class="dev-socials">
+                    <a href="https://github.com/aniketvishwakarma39"
+                       target="_blank" rel="noopener" title="GitHub">GH</a>
+
+                    <a href="https://www.linkedin.com/in/aniketvishwakarma39/"
+                       target="_blank" rel="noopener" title="LinkedIn">in</a>
+
+                    <a href="https://www.instagram.com/aniket_vishwakarma39/"
+                       target="_blank" rel="noopener" title="Instagram">IG</a>
+
+                    <a href="https://www.youtube.com/@dearinstitute20"
+                       target="_blank" rel="noopener" title="YouTube">YT</a>
+                </div>
+
+                <a href="#projects" class="dev-btn">Explore My Work ↗</a>
+
+                <a href="#contact" class="dev-outline-btn">Let's Connect</a>
+            </div>
+
+            <div class="dev-image-area dev-reveal">
+                <div class="dev-image-border">
+
+                    <!-- Replace aniket.png with your own photo -->
+                    <img
+                        src="{% static 'images/aniket.jpeg' %}"
+                        alt="Aniket Vishwakarma"
+                        class="dev-profile-image"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                    >
+
+                    <div style="display:none;width:100%;height:100%;place-items:center;
+                    color:#e8b84b;font-size:65px;font-weight:900;
+                    border-radius:185px 185px 28px 28px;background:#142b45;">
+                        AV
+                    </div>
+
+                </div>
+
+                <div class="dev-image-label">
+                    <strong>Developer & Creator</strong>
+                    <small>Building with passion 🚀</small>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- STATS -->
+    <div class="dev-container">
+        <div class="dev-stats dev-reveal">
+
+            <div class="dev-stat">
+                <h3>1K+</h3>
+                <p>EmotionWeb Downloads</p>
+            </div>
+
+            <div class="dev-stat">
+                <h3>2nd</h3>
+                <p>Jharkhand Engineers Day</p>
+            </div>
+
+            <div class="dev-stat">
+                <h3>2027</h3>
+                <p>Expected Graduation</p>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ABOUT ME -->
+    <section class="dev-section">
+        <div class="dev-container dev-about-grid">
+
+            <div class="dev-reveal">
+                <div class="dev-tag">WHO AM I?</div>
+                <h2 class="dev-heading">
+                    A little bit <span>about me.</span>
+                </h2>
+
+                <p class="dev-subtitle">
+                    I'm Aniket Vishwakarma, a Computer Science student
+                    interested in Python development, Artificial Intelligence
+                    and Machine Learning.
+                </p>
+
+                <p class="dev-subtitle" style="margin-top:18px;">
+                    I enjoy experimenting with new technologies, developing
+                    useful applications and sharing knowledge. My goal is
+                    to keep improving as a developer and create meaningful
+                    digital products.
+                </p>
+            </div>
+
+            <div class="dev-about-card dev-reveal">
+                <div class="dev-detail">
+                    <span>Name</span>
+                    <strong>Aniket Vishwakarma</strong>
+                </div>
+
+                <div class="dev-detail">
+                    <span>Education</span>
+                    <strong>B.Tech CSE</strong>
+                </div>
+
+                <div class="dev-detail">
+                    <span>Specialization</span>
+                    <strong>AI & Machine Learning</strong>
+                </div>
+
+                <div class="dev-detail">
+                    <span>University</span>
+                    <strong>Jharkhand Rai University</strong>
+                </div>
+
+                <div class="dev-detail">
+                    <span>Location</span>
+                    <strong>Azamgarh, Uttar Pradesh</strong>
+                </div>
+
+                <div class="dev-detail">
+                    <span>Primary Language</span>
+                    <strong>Python</strong>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SKILLS -->
+    <section class="dev-section" style="background:#0a192b;">
+        <div class="dev-container">
+
+            <div class="dev-reveal">
+                <div class="dev-tag">MY TECHNOLOGIES</div>
+                <h2 class="dev-heading">
+                    Tools I work <span>with.</span>
+                </h2>
+                <p class="dev-subtitle">
+                    Technologies and tools I use to turn ideas into applications.
+                </p>
+            </div>
+
+            <div class="dev-skills">
+
+                <div class="dev-skill dev-reveal">
+                    <div class="skill-icon">🐍</div>
+                    <h4>Core Python</h4>
+                    <p>Python Programming, OOP, DSA, Problem Solving</p>
+                </div>
+
+                <div class="dev-skill dev-reveal">
+                    <div class="skill-icon">📊</div>
+                    <h4>Python Libraries</h4>
+                    <p>NumPy, Pandas, Matplotlib, Seaborn, Scikit-learn</p>
+                </div>
+
+                <div class="dev-skill dev-reveal">
+                    <div class="skill-icon">🌐</div>
+                    <h4>Web Development</h4>
+                    <p>Django, Flask, REST APIs, HTML, CSS, Bootstrap</p>
+                </div>
+
+                <div class="dev-skill dev-reveal">
+                    <div class="skill-icon">🤖</div>
+                    <h4>AI & Machine Learning</h4>
+                    <p>Machine Learning, NLP, EDA, Deep Learning</p>
+                </div>
+
+                <div class="dev-skill dev-reveal">
+                    <div class="skill-icon">💾</div>
+                    <h4>Database</h4>
+                    <p>SQL, MongoDB, SQLite</p>
+                </div>
+
+                <div class="dev-skill dev-reveal">
+                    <div class="skill-icon">⚙️</div>
+                    <h4>Programming</h4>
+                    <p>C, C++, JavaScript, SQL</p>
+                </div>
+
+                <div class="dev-skill dev-reveal">
+                    <div class="skill-icon">🔧</div>
+                    <h4>Developer Tools</h4>
+                    <p>Git, GitHub, VS Code, Jupyter Notebook</p>
+                </div>
+
+                <div class="dev-skill dev-reveal">
+                    <div class="skill-icon">☁️</div>
+                    <h4>Exploring</h4>
+                    <p>AWS, Docker, Cloud Computing, OpenAI APIs</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FEATURED PROJECT -->
+    <section class="dev-section" id="projects">
+        <div class="dev-container">
+
+            <div class="dev-tag">FEATURED PROJECT</div>
+            <h2 class="dev-heading">
+                Something I've <span>built.</span>
+            </h2>
+
+            <div class="dev-project dev-reveal">
+
+                <div class="dev-project-logo">
+                    💝
+                </div>
+
+                <div>
+                    <div class="dev-tag">PYTHON PACKAGE</div>
+                    <h3>EmotionWeb</h3>
+
+                    <p>
+                        EmotionWeb is a Python package built with Django
+                        that helps generate beautiful surprise websites
+                        for special occasions like birthdays, anniversaries,
+                        love, farewell and more.
+                    </p>
+
+                    <p>
+                        Published on PyPI and available for developers
+                        to use in their Python projects.
+                    </p>
+
+                    <div style="margin-bottom:18px;">
+                        <span style="color:#e8b84b;font-size:25px;font-weight:900;">
+                            1K+ Downloads
+                        </span>
+                    </div>
+
+                    <div class="dev-project-links">
+                        <a href="https://emotionweb-omega.vercel.app/"
+                           target="_blank" rel="noopener">Live Demo ↗</a>
+
+                        <a href="https://pypi.org/project/emotionweb/"
+                           target="_blank" rel="noopener">PyPI Package ↗</a>
+
+                        <a href="https://github.com/aniketvishwakarma39"
+                           target="_blank" rel="noopener">GitHub ↗</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ACHIEVEMENTS -->
+    <section class="dev-section" style="background:#0a192b;">
+        <div class="dev-container">
+
+            <div class="dev-tag">MILESTONES</div>
+            <h2 class="dev-heading">
+                Achievements & <span>Recognition.</span>
+            </h2>
+
+            <div class="dev-achievements">
+
+                <div class="dev-achievement dev-reveal">
+                    <div class="dev-achievement-icon">🏆</div>
+                    <div>
+                        <h4>2nd Rank — Jharkhand Engineers Day</h4>
+                        <p>Recognition for technical model presentation.</p>
+                    </div>
+                </div>
+
+                <div class="dev-achievement dev-reveal">
+                    <div class="dev-achievement-icon">📦</div>
+                    <div>
+                        <h4>EmotionWeb — PyPI Publication</h4>
+                        <p>Created and published an original Python package.</p>
+                    </div>
+                </div>
+
+                <div class="dev-achievement dev-reveal">
+                    <div class="dev-achievement-icon">📈</div>
+                    <div>
+                        <h4>1K+ Package Downloads</h4>
+                        <p>EmotionWeb reached over 1,000 downloads.</p>
+                    </div>
+                </div>
+
+                <div class="dev-achievement dev-reveal">
+                    <div class="dev-achievement-icon">🎓</div>
+                    <div>
+                        <h4>NPTEL Certification</h4>
+                        <p>Sustainable Development — IIT Kharagpur.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- BEYOND CODING -->
+    <section class="dev-section">
+        <div class="dev-container">
+
+            <div class="dev-tag">LIFE BEYOND CODE</div>
+            <h2 class="dev-heading">
+                More than just <span>coding.</span>
+            </h2>
+
+            <p class="dev-subtitle">
+                Technology is my passion, but there is a lot more
+                that makes life interesting.
+            </p>
+
+            <div class="dev-hobbies">
+
+                <div class="dev-hobby dev-reveal">
+                    <div>✈️</div>
+                    <h4>Traveller</h4>
+                </div>
+
+                <div class="dev-hobby dev-reveal">
+                    <div>🎵</div>
+                    <h4>Flute</h4>
+                </div>
+
+                <div class="dev-hobby dev-reveal">
+                    <div>🧩</div>
+                    <h4>Rubik's Cube</h4>
+                </div>
+
+                <div class="dev-hobby dev-reveal">
+                    <div>📸</div>
+                    <h4>Content Creator</h4>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="dev-section" id="contact">
+        <div class="dev-container">
+            <div class="dev-contact dev-reveal">
+
+                <div class="dev-tag">LET'S CONNECT</div>
+
+                <h2 class="dev-heading">
+                    Have an idea? <span>Let's build it.</span>
+                </h2>
+
+                <p>
+                    I'm always interested in technology, development,
+                    creative ideas and meaningful connections.
+                    Feel free to connect with me.
+                </p>
+
+                <div class="dev-socials" style="justify-content:center;">
+                    <a href="https://github.com/aniketvishwakarma39"
+                       target="_blank" rel="noopener">GH</a>
+
+                    <a href="https://www.linkedin.com/in/aniketvishwakarma39/"
+                       target="_blank" rel="noopener">in</a>
+
+                    <a href="https://www.instagram.com/aniket_vishwakarma39/"
+                       target="_blank" rel="noopener">IG</a>
+
+                    <a href="https://www.youtube.com/@dearinstitute20"
+                       target="_blank" rel="noopener">YT</a>
+                </div>
+
+                <a href="{% url 'website:contact' %}" class="dev-btn">
+                    Contact School ↗
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+</div>
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const revealElements = document.querySelectorAll(".dev-reveal");
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12
+    });
+
+    revealElements.forEach(element => {
+        observer.observe(element);
+    });
+
+});
+</script>
+{% endblock %}

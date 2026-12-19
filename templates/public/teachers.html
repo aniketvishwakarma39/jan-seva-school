@@ -1,0 +1,846 @@
+
+{% extends 'public/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+.teachers-page {
+    --gold: #e8b84b;
+    --navy: #071426;
+    --card: #10243d;
+    --muted: #aebbd0;
+    background: var(--navy);
+    color: #f7f9fc;
+    font-family: 'Manrope', sans-serif;
+    overflow: hidden;
+}
+
+.tp-container {
+    width: min(1160px, 92%);
+    margin: auto;
+}
+
+.tp-section {
+    padding: 80px 0;
+}
+
+.tp-tag {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.tp-heading {
+    font-size: clamp(30px, 5vw, 44px);
+    font-weight: 900;
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.tp-heading span {
+    color: var(--gold);
+}
+
+.tp-subtitle {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+/* HERO */
+.tp-hero {
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(5,17,32,.97), rgba(5,17,32,.70)),
+        url("{% static 'images/school-building.jpeg' %}") center/cover no-repeat;
+}
+
+.tp-hero-content {
+    padding: 85px 0;
+    max-width: 750px;
+}
+
+.tp-breadcrumb {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.tp-hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    font-weight: 900;
+    margin: 20px 0;
+}
+
+.tp-hero h1 span {
+    color: var(--gold);
+}
+
+.tp-hero p {
+    color: #d0dbea;
+    line-height: 1.9;
+    max-width: 620px;
+}
+
+/* PRINCIPAL */
+.tp-principal-section {
+    padding: 75px 0;
+}
+
+.tp-principal-card {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 38px;
+    align-items: center;
+    background: linear-gradient(135deg, #142e4b, #0e2037);
+    border: 1px solid #425571;
+    padding: 30px;
+    border-radius: 23px;
+    margin-top: 30px;
+    box-shadow: 0 20px 50px #0003;
+}
+
+.tp-principal-image-wrap {
+    position: relative;
+}
+
+.tp-principal-image {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    border-radius: 17px;
+    background: #203b5a;
+}
+
+.tp-principal-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--gold);
+    color: #071426;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 9px 14px;
+    border-radius: 30px;
+    text-transform: uppercase;
+}
+
+.tp-principal-info h3 {
+    font-size: 30px;
+    margin: 12px 0 5px;
+}
+
+.tp-principal-info .tp-designation {
+    color: var(--gold);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.tp-principal-info p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.tp-principal-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.tp-detail-chip {
+    padding: 10px 14px;
+    background: #203a58;
+    color: #e8edf5;
+    border: 1px solid #415875;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+/* FACULTY */
+.tp-faculty-section {
+    background: #0a192b;
+    padding: 85px 0;
+}
+
+.tp-faculty-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.tp-count {
+    color: var(--gold);
+    font-weight: 900;
+    font-size: 14px;
+}
+
+/* SEARCH */
+.tp-filter-bar {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 14px;
+    margin: 35px 0;
+}
+
+.tp-search-wrap {
+    position: relative;
+}
+
+.tp-search-icon {
+    position: absolute;
+    left: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 18px;
+    pointer-events: none;
+}
+
+.tp-search,
+.tp-subject-select {
+    width: 100%;
+    height: 53px;
+    padding: 0 18px;
+    background: #10243d;
+    border: 1px solid #354b67;
+    border-radius: 11px;
+    color: white;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.tp-search {
+    padding-left: 47px;
+}
+
+.tp-search:focus,
+.tp-subject-select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px #e8b84b20;
+}
+
+.tp-search::placeholder {
+    color: #9aabc1;
+}
+
+.tp-subject-select option {
+    background: #10243d;
+}
+
+/* GRID */
+.tp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+}
+
+.tp-card {
+    background: #10243d;
+    border: 1px solid #2e435e;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: .3s ease;
+}
+
+.tp-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 18px 40px #0004;
+}
+
+.tp-card-image-wrap {
+    height: 245px;
+    position: relative;
+    overflow: hidden;
+    background: #203b5a;
+}
+
+.tp-card-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center top;
+    transition: .5s;
+}
+
+.tp-card:hover .tp-card-image {
+    transform: scale(1.05);
+}
+
+.tp-card-body {
+    padding: 23px;
+}
+
+.tp-card-subject {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 30px;
+    background: #e8b84b18;
+    border: 1px solid #e8b84b55;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 900;
+    margin-bottom: 13px;
+}
+
+.tp-card h3 {
+    font-size: 20px;
+    font-weight: 900;
+    margin: 0 0 13px;
+}
+
+.tp-card-qualification {
+    color: #e1e8f1;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.tp-card-experience {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.tp-card-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* EMPTY */
+.tp-empty {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+    border: 1px dashed #52647b;
+    border-radius: 17px;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+.tp-empty div {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.tp-empty h3 {
+    color: white;
+    margin-bottom: 8px;
+}
+
+/* NO PRINCIPAL */
+.tp-no-principal {
+    background: #10243d;
+    border: 1px dashed #52647b;
+    border-radius: 16px;
+    padding: 25px;
+    color: var(--muted);
+    margin-top: 25px;
+}
+
+/* CTA */
+.tp-cta {
+    text-align: center;
+    padding: 55px 20px;
+    background: linear-gradient(135deg, #142e4b, #0c1d31);
+    border: 1px solid #354b67;
+    border-radius: 23px;
+}
+
+.tp-cta p {
+    color: var(--muted);
+    max-width: 600px;
+    margin: 15px auto;
+    line-height: 1.8;
+}
+
+.tp-btn {
+    display: inline-block;
+    padding: 14px 24px;
+    background: var(--gold);
+    color: #071426;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 900;
+    margin-top: 15px;
+    transition: .3s;
+}
+
+.tp-btn:hover {
+    background: #ffd777;
+    color: #071426;
+    transform: translateY(-3px);
+}
+
+/* REVEAL */
+.tp-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: .7s ease;
+}
+
+.tp-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    .tp-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tp-principal-card {
+        grid-template-columns: 270px 1fr;
+        gap: 25px;
+    }
+}
+
+@media(max-width: 650px) {
+    .tp-section,
+    .tp-principal-section,
+    .tp-faculty-section {
+        padding: 60px 0;
+    }
+
+    .tp-hero {
+        min-height: 400px;
+        background-position: 60% center;
+    }
+
+    .tp-hero-content {
+        padding: 65px 0;
+    }
+
+    .tp-principal-card {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .tp-principal-image {
+        height: 300px;
+    }
+
+    .tp-principal-info h3 {
+        font-size: 25px;
+    }
+
+    .tp-filter-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .tp-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .tp-card-image-wrap {
+        height: 270px;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="teachers-page">
+
+    <!-- HERO -->
+    <section class="tp-hero">
+        <div class="tp-container">
+            <div class="tp-hero-content tp-reveal">
+
+                <div class="tp-breadcrumb">HOME / OUR TEACHERS</div>
+
+                <h1>
+                    Meet Our<br>
+                    <span>Dedicated Teachers.</span>
+                </h1>
+
+                <p>
+                    Great teachers inspire curiosity, build confidence
+                    and guide students towards a brighter future.
+                    Meet the people who make learning meaningful.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PRINCIPAL -->
+    <section class="tp-principal-section">
+        <div class="tp-container">
+
+            <div class="tp-tag">LEADERSHIP</div>
+
+            <h2 class="tp-heading">
+                Meet Our <span>Principal.</span>
+            </h2>
+
+            <p class="tp-subtitle">
+                The guidance and leadership behind our educational journey.
+            </p>
+
+            {% for teacher in teachers %}
+                {% if teacher.is_principal %}
+
+                    <div class="tp-principal-card tp-reveal">
+
+                        <div class="tp-principal-image-wrap">
+
+                            {% if teacher.photo %}
+                                <img
+                                    src="{{ teacher.photo.url }}"
+                                    alt="{{ teacher.name }}"
+                                    class="tp-principal-image"
+                                    loading="lazy"
+                                >
+                            {% else %}
+                                <div class="tp-principal-image"
+                                     style="display:grid;place-items:center;
+                                     color:#e8b84b;font-size:65px;font-weight:900;">
+                                    {{ teacher.name|slice:":1" }}
+                                </div>
+                            {% endif %}
+
+                            <span class="tp-principal-badge">
+                                ★ Principal
+                            </span>
+
+                        </div>
+
+                        <div class="tp-principal-info">
+
+                            <div class="tp-tag">SCHOOL LEADERSHIP</div>
+
+                            <h3>{{ teacher.name }}</h3>
+
+                            <div class="tp-designation">
+                                Principal
+                            </div>
+
+                            {% if teacher.description %}
+                                <p>{{ teacher.description }}</p>
+                            {% else %}
+                                <p>
+                                    Guiding students towards knowledge,
+                                    discipline and a brighter future.
+                                </p>
+                            {% endif %}
+
+                            <div class="tp-principal-details">
+
+                                {% if teacher.qualification %}
+                                    <span class="tp-detail-chip">
+                                        🎓 {{ teacher.qualification }}
+                                    </span>
+                                {% endif %}
+
+                                {% if teacher.experience %}
+                                    <span class="tp-detail-chip">
+                                        💼 {{ teacher.experience }} Experience
+                                    </span>
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                {% endif %}
+            {% empty %}
+                <div class="tp-no-principal">
+                    Principal information will be updated soon.
+                </div>
+            {% endfor %}
+
+        </div>
+    </section>
+
+
+    <!-- FACULTY -->
+    <section class="tp-faculty-section">
+        <div class="tp-container">
+
+            <div class="tp-faculty-top">
+
+                <div>
+                    <div class="tp-tag">OUR TEACHING TEAM</div>
+
+                    <h2 class="tp-heading">
+                        Our Teaching <span>Faculty.</span>
+                    </h2>
+
+                    <p class="tp-subtitle">
+                        Dedicated educators committed to guiding
+                        and supporting every student's learning journey.
+                    </p>
+                </div>
+
+                <div class="tp-count">
+                    <span id="tpVisibleCount">0</span> Teachers
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="tp-filter-bar">
+
+                <div class="tp-search-wrap">
+                    <span class="tp-search-icon">⌕</span>
+
+                    <input
+                        type="text"
+                        id="tpSearch"
+                        class="tp-search"
+                        placeholder="Search teacher by name..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <select id="tpSubject" class="tp-subject-select">
+                    <option value="">All Subjects</option>
+                </select>
+
+            </div>
+
+
+            <!-- TEACHER GRID -->
+            <div class="tp-grid" id="tpTeacherGrid">
+
+                {% for teacher in teachers %}
+                    {% if not teacher.is_principal %}
+
+                        <article
+                            class="tp-card tp-teacher-card tp-reveal"
+                            data-name="{{ teacher.name|lower }}"
+                            data-subject="{{ teacher.subject|lower }}"
+                        >
+
+                            <div class="tp-card-image-wrap">
+
+                                {% if teacher.photo %}
+                                    <img
+                                        src="{{ teacher.photo.url }}"
+                                        alt="{{ teacher.name }}"
+                                        class="tp-card-image"
+                                        loading="lazy"
+                                    >
+                                {% else %}
+                                    <div class="tp-card-image"
+                                         style="display:grid;place-items:center;
+                                         color:#e8b84b;font-size:60px;font-weight:900;">
+                                        {{ teacher.name|slice:":1" }}
+                                    </div>
+                                {% endif %}
+
+                            </div>
+
+                            <div class="tp-card-body">
+
+                                <span class="tp-card-subject">
+                                    {{ teacher.subject }}
+                                </span>
+
+                                <h3>{{ teacher.name }}</h3>
+
+                                {% if teacher.qualification %}
+                                    <div class="tp-card-qualification">
+                                        🎓 {{ teacher.qualification }}
+                                    </div>
+                                {% endif %}
+
+                                {% if teacher.experience %}
+                                    <div class="tp-card-experience">
+                                        💼 {{ teacher.experience }} Experience
+                                    </div>
+                                {% endif %}
+
+                                {% if teacher.description %}
+                                    <p class="tp-card-description">
+                                        {{ teacher.description }}
+                                    </p>
+                                {% endif %}
+
+                            </div>
+
+                        </article>
+
+                    {% endif %}
+                {% empty %}
+                    <div style="color:#aebbd0;">
+                        Teacher information will be updated soon.
+                    </div>
+                {% endfor %}
+
+            </div>
+
+
+            <!-- EMPTY SEARCH RESULT -->
+            <div class="tp-empty" id="tpEmpty">
+                <div>🔍</div>
+                <h3>No Teachers Found</h3>
+                <p>Try searching with another name or subject.</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CTA -->
+    <section class="tp-section">
+        <div class="tp-container">
+
+            <div class="tp-cta tp-reveal">
+
+                <div class="tp-tag">LEARNING TOGETHER</div>
+
+                <h2 class="tp-heading">
+                    Great Teachers Build <span>Great Futures.</span>
+                </h2>
+
+                <p>
+                    Education becomes meaningful when knowledge
+                    meets guidance, encouragement and dedication.
+                </p>
+
+                <a href="{% url 'website:contact' %}" class="tp-btn">
+                    Contact Our School ↗
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+</div>
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // TEACHER SEARCH AND SUBJECT FILTER
+    const searchInput = document.getElementById("tpSearch");
+    const subjectSelect = document.getElementById("tpSubject");
+    const cards = document.querySelectorAll(".tp-teacher-card");
+    const emptyBox = document.getElementById("tpEmpty");
+    const visibleCount = document.getElementById("tpVisibleCount");
+
+    // Automatically create subject options
+    const subjects = new Set();
+
+    cards.forEach(card => {
+        const subject = card.dataset.subject.trim();
+
+        if (subject) {
+            subjects.add(subject);
+        }
+    });
+
+    [...subjects].sort().forEach(subject => {
+        const option = document.createElement("option");
+
+        option.value = subject;
+        option.textContent =
+            subject.charAt(0).toUpperCase() + subject.slice(1);
+
+        subjectSelect.appendChild(option);
+    });
+
+
+    // Filter teachers
+    function filterTeachers() {
+
+        const searchValue = searchInput.value
+            .trim()
+            .toLowerCase();
+
+        const selectedSubject = subjectSelect.value;
+
+        let count = 0;
+
+        cards.forEach(card => {
+
+            const name = card.dataset.name;
+            const subject = card.dataset.subject;
+
+            const matchesName = name.includes(searchValue);
+
+            const matchesSubject =
+                !selectedSubject || subject === selectedSubject;
+
+            if (matchesName && matchesSubject) {
+
+                card.style.display = "";
+
+                count++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+        visibleCount.textContent = count;
+
+        emptyBox.style.display = count === 0 ? "block" : "none";
+
+    }
+
+    searchInput.addEventListener("input", filterTeachers);
+
+    subjectSelect.addEventListener("change", filterTeachers);
+
+    filterTeachers();
+
+
+    // SCROLL ANIMATION
+    const revealElements = document.querySelectorAll(".tp-reveal");
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.12
+    });
+
+    revealElements.forEach(element => {
+        observer.observe(element);
+    });
+
+});
+</script>
+{% endblock %}

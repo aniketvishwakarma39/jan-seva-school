@@ -1,0 +1,834 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Jan Seva Shiksha Niketan | Mehnajpur{% endblock %}</title>
+
+    <meta name="description" content="Jan Seva Shiksha Niketan, Mehnajpur - Quality education and a brighter future for every student.">
+    <meta name="theme-color" content="#092747">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #092747;
+            --navy-dark: #061b32;
+            --navy-light: #123e68;
+            --gold: #ffc21a;
+            --gold-dark: #bd8700;
+            --white: #ffffff;
+            --light: #f6f8fb;
+            --text: #26374a;
+            --muted: #718096;
+            --border: #e7ecf1;
+            --shadow: 0 10px 35px rgba(0,0,0,.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            color: var(--text);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .container {
+            width: min(1160px, 91%);
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        .header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            width: 100%;
+            padding: 18px 0;
+            transition: .3s ease;
+        }
+
+        .header.scrolled {
+            position: fixed;
+            padding: 10px 0;
+            background: rgba(6, 27, 50, .97);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 5px 25px rgba(0,0,0,.16);
+        }
+
+        .nav-container {
+            width: min(1250px, 94%);
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* LOGO */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .school-logo {
+            width: 58px;
+            height: 58px;
+            flex-shrink: 0;
+            object-fit: contain;
+            padding: 3px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--gold);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .brand-text strong {
+            color: white;
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1.35;
+            letter-spacing: .3px;
+        }
+
+        .brand-text small {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        /* NAVIGATION */
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 11px 12px;
+            color: rgba(255,255,255,.90);
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: .25s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--gold);
+            background: rgba(255,255,255,.09);
+        }
+
+        .nav-menu .portal-link {
+            margin-left: 8px;
+            padding: 11px 18px;
+            background: var(--gold);
+            color: var(--navy-dark);
+            border-radius: 5px;
+        }
+
+        .nav-menu .portal-link:hover {
+            background: white;
+            color: var(--navy);
+        }
+
+        /* MOBILE MENU BUTTON */
+
+        .menu-toggle {
+            display: none;
+            width: 43px;
+            height: 43px;
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 7px;
+            background: rgba(255,255,255,.1);
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* COMMON PAGE ELEMENTS */
+
+        .page-banner {
+            position: relative;
+            min-height: 310px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 130px 20px 65px;
+            text-align: center;
+            color: white;
+            background: linear-gradient(
+                110deg,
+                rgba(4,23,44,.96),
+                rgba(18,62,104,.88)
+            );
+        }
+
+        .page-banner h1 {
+            margin-bottom: 12px;
+            color: white;
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+        }
+
+        .page-banner p {
+            color: rgba(255,255,255,.8);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .breadcrumb {
+            margin-top: 15px;
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-heading {
+            max-width: 700px;
+            margin: 0 auto 45px;
+            text-align: center;
+        }
+
+        .section-heading h2 {
+            margin-bottom: 14px;
+            color: var(--navy);
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 800;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 13px 24px;
+            border: none;
+            border-radius: 5px;
+            background: var(--gold);
+            color: var(--navy-dark);
+            font-size: 13px;
+            font-weight: 800;
+            transition: .25s ease;
+        }
+
+        .btn:hover {
+            background: var(--navy);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        .footer {
+            padding: 65px 0 0;
+            background: var(--navy-dark);
+            color: white;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 55px;
+            padding-bottom: 45px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand img {
+            width: 53px;
+            height: 53px;
+            object-fit: contain;
+            padding: 3px;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .footer-brand strong {
+            display: block;
+            color: white;
+            font-size: 13px;
+        }
+
+        .footer-brand small {
+            display: block;
+            margin-top: 4px;
+            color: var(--gold);
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .footer-about {
+            max-width: 370px;
+            color: rgba(255,255,255,.65);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .footer h3 {
+            margin-bottom: 22px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .footer-links {
+            display: grid;
+            gap: 13px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,.68);
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        /* DEVELOPER GOLD BUTTON */
+
+        .footer-links .developer-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: fit-content;
+            margin-top: 8px;
+            padding: 11px 17px;
+            background: var(--gold);
+            color: var(--navy-dark) !important;
+            font-size: 12px;
+            font-weight: 800;
+            border-radius: 6px;
+            transition: .3s ease;
+        }
+
+        .footer-links .developer-btn:hover {
+            background: white;
+            color: var(--navy) !important;
+            padding-left: 17px;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(255,194,26,.2);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255,255,255,.12);
+            color: rgba(255,255,255,.55);
+            font-size: 11px;
+        }
+
+        .footer-bottom a {
+            color: var(--gold);
+        }
+
+        /* SCROLL REVEAL */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: .7s ease;
+        }
+
+        .reveal-left.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: .7s ease;
+        }
+
+        .reveal-right.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* RESPONSIVE NAVIGATION */
+
+        @media(max-width: 1050px) {
+            .nav-menu a {
+                padding: 10px 8px;
+                font-size: 11px;
+            }
+
+            .brand-text strong {
+                font-size: 12px;
+            }
+
+            .school-logo {
+                width: 71px;
+                height: 71px;
+            }
+        }
+
+        @media(max-width: 850px) {
+            .header {
+                padding: 12px 0;
+            }
+
+            .nav-container {
+                width: 92%;
+            }
+
+            .school-logo {
+                width: 71px;
+                height: 71px;
+            }
+
+            .brand-text strong {
+                font-size: 12px;
+            }
+
+            .menu-toggle {
+                display: grid;
+                place-items: center;
+                flex-shrink: 0;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: calc(100% + 5px);
+                left: 4%;
+                right: 4%;
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 3px;
+                padding: 15px;
+                border: 1px solid rgba(255,255,255,.12);
+                border-radius: 10px;
+                background: #092747;
+                box-shadow: 0 15px 35px rgba(0,0,0,.25);
+            }
+
+            .nav-menu.open {
+                display: flex;
+            }
+
+            .nav-menu a {
+                padding: 13px 14px;
+                font-size: 13px;
+            }
+
+            .nav-menu .portal-link {
+                margin: 5px 0 0;
+                text-align: center;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 35px;
+            }
+
+            .footer-about-column {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media(max-width: 520px) {
+            .brand {
+                gap: 9px;
+            }
+
+            .school-logo {
+                width: 73px;
+                height: 73px;
+            }
+
+            .brand-text strong {
+                max-width: 205px;
+                font-size: 15px;
+            }
+
+            .brand-text small {
+                font-size: 9px;
+            }
+
+            .menu-toggle {
+                width: 40px;
+                height: 40px;
+            }
+
+            .page-banner {
+                min-height: 260px;
+                padding-top: 120px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-about-column {
+                grid-column: auto;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .reveal,
+            .reveal-left,
+            .reveal-right {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="siteHeader">
+
+        <div class="nav-container">
+
+            <a href="{% url 'website:home' %}" class="brand">
+                <img
+                    src="{% static 'images/logo.png' %}"
+                    alt="Jan Seva Shiksha Niketan Logo"
+                    class="school-logo"
+                >
+
+                <span class="brand-text">
+                    <strong>JAN SEVA SHIKSHA NIKETAN</strong>
+                    <small>MEHNAJPUR</small>
+                </span>
+            </a>
+
+            <!-- MOBILE MENU BUTTON -->
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <!-- NAVIGATION -->
+            <ul class="nav-menu" id="navMenu">
+
+                <li>
+                    <a href="{% url 'website:home' %}"
+                       class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'website:about' %}"
+                       class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">
+                        About
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'website:teachers' %}"
+                       class="{% if request.resolver_match.url_name == 'teachers' %}active{% endif %}">
+                        Teachers
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'website:achievements' %}"
+                       class="{% if request.resolver_match.url_name == 'achievements' %}active{% endif %}">
+                        Achievements
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'website:gallery' %}"
+                       class="{% if request.resolver_match.url_name == 'gallery' %}active{% endif %}">
+                        Gallery
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'website:notices' %}"
+                       class="{% if request.resolver_match.url_name == 'notices' %}active{% endif %}">
+                        Notices
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'website:contact' %}"
+                       class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
+                        Contact
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'website:developer' %}"
+                       class="{% if request.resolver_match.url_name == 'developer' %}active{% endif %}">
+                        Developer
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/login/" class="portal-link">
+                        Login Portal →
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    {% block content %}
+    {% endblock %}
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <!-- SCHOOL INFORMATION -->
+                <div class="footer-about-column">
+
+                    <div class="footer-brand">
+                        <img
+                            src="{% static 'images/logo.png' %}"
+                            alt="School Logo"
+                        >
+
+                        <div>
+                            <strong>JAN SEVA SHIKSHA NIKETAN</strong>
+                            <small>MEHNAJPUR</small>
+                        </div>
+                    </div>
+
+                    <p class="footer-about">
+                        Welcome to Jan Seva Shiksha Niketan, Mehnajpur.
+                        Our aim is to provide quality education and
+                        encourage every student to learn, grow and succeed.
+                    </p>
+
+                </div>
+
+                <!-- QUICK LINKS -->
+                <div>
+                    <h3>Quick Links</h3>
+
+                    <ul class="footer-links">
+                        <li><a href="{% url 'website:home' %}">Home</a></li>
+                        <li><a href="{% url 'website:about' %}">About Us</a></li>
+                        <li><a href="{% url 'website:teachers' %}">Our Teachers</a></li>
+                        <li><a href="{% url 'website:achievements' %}">Achievements</a></li>
+                        <li><a href="{% url 'website:gallery' %}">School Gallery</a></li>
+                    </ul>
+                </div>
+
+                <!-- IMPORTANT LINKS -->
+                <div>
+                    <h3>Important Links</h3>
+
+                    <ul class="footer-links">
+                        <li><a href="{% url 'website:notices' %}">Notices</a></li>
+                        <li><a href="{% url 'website:contact' %}">Contact Us</a></li>
+                        <li><a href="/login/">Login Portal</a></li>
+
+                        <!-- GOLD DEVELOPER BUTTON -->
+                        <li>
+                            <a href="{% url 'website:developer' %}" class="developer-btn">
+                                ✨ Know Your Developer →
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- COPYRIGHT -->
+            <div class="footer-bottom">
+                <p>
+                    © {% now "Y" %} Jan Seva Shiksha Niketan.
+                    All Rights Reserved.
+                </p>
+
+                <p>
+                    Designed with care for education.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const header = document.getElementById("siteHeader");
+            const menuToggle = document.getElementById("menuToggle");
+            const navMenu = document.getElementById("navMenu");
+
+            /* MOBILE MENU */
+            menuToggle.addEventListener("click", function () {
+
+                navMenu.classList.toggle("open");
+
+                const isOpen = navMenu.classList.contains("open");
+
+                menuToggle.setAttribute("aria-expanded", isOpen);
+                menuToggle.innerHTML = isOpen ? "&times;" : "☰";
+
+            });
+
+            /* CLOSE MENU AFTER CLICK */
+            navMenu.querySelectorAll("a").forEach(function (link) {
+
+                link.addEventListener("click", function () {
+
+                    navMenu.classList.remove("open");
+                    menuToggle.setAttribute("aria-expanded", "false");
+                    menuToggle.innerHTML = "☰";
+
+                });
+
+            });
+
+            /* HEADER SCROLL EFFECT */
+            function updateHeader() {
+
+                if (window.scrollY > 40) {
+                    header.classList.add("scrolled");
+                } else {
+                    header.classList.remove("scrolled");
+                }
+
+            }
+
+            window.addEventListener("scroll", updateHeader);
+            updateHeader();
+
+            /* SCROLL REVEAL */
+            const revealElements = document.querySelectorAll(
+                ".reveal, .reveal-left, .reveal-right"
+            );
+
+            if ("IntersectionObserver" in window) {
+
+                const observer = new IntersectionObserver(function (entries) {
+
+                    entries.forEach(function (entry) {
+
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("show");
+                            observer.unobserve(entry.target);
+                        }
+
+                    });
+
+                }, {
+                    threshold: 0.12
+                });
+
+                revealElements.forEach(function (element) {
+                    observer.observe(element);
+                });
+
+            } else {
+
+                revealElements.forEach(function (element) {
+                    element.classList.add("show");
+                });
+
+            }
+
+        });
+    </script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

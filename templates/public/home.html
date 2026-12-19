@@ -1,0 +1,1506 @@
+
+{% extends 'public/base.html' %}
+{% load static %}
+
+{% block title %}Jan Seva Shiksha Niketan | Mehnajpur{% endblock %}
+
+{% block extra_css %}
+<style>
+/* =========================
+   HOME PAGE DESIGN
+========================= */
+
+:root {
+    --home-navy: #092747;
+    --home-blue: #123e68;
+    --home-gold: #e8ad32;
+    --home-cream: #fbf8f1;
+    --home-text: #26374a;
+    --home-muted: #687789;
+}
+
+.home-page {
+    overflow: hidden;
+    color: var(--home-text);
+    background: #fff;
+}
+
+.home-container {
+    width: min(1160px, 91%);
+    margin: auto;
+}
+
+.home-section {
+    padding: 88px 0;
+}
+
+.home-section-heading {
+    max-width: 680px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.home-eyebrow {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: #b47b12;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.home-section-heading h2 {
+    margin: 0 0 14px;
+    color: var(--home-navy);
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.home-section-heading p {
+    margin: 0;
+    color: var(--home-muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* HERO */
+
+.home-hero {
+    position: relative;
+    min-height: 690px;
+    display: flex;
+    align-items: center;
+    isolation: isolate;
+    background: var(--home-navy);
+    overflow: hidden;
+}
+
+.home-hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 52%;
+}
+
+.home-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(90deg,
+            rgba(4, 23, 44, .94) 0%,
+            rgba(4, 23, 44, .78) 48%,
+            rgba(4, 23, 44, .30) 100%);
+}
+
+.home-hero-content {
+    width: min(1160px, 91%);
+    margin: auto;
+    padding: 145px 0 105px;
+    color: white;
+}
+
+.home-hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 30px;
+    background: rgba(255,255,255,.10);
+    color: #ffe1a0;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.home-hero-label span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--home-gold);
+}
+
+.home-hero h1 {
+    max-width: 760px;
+    margin: 25px 0 18px;
+    color: #fff;
+    font-size: clamp(38px, 6vw, 68px);
+    font-weight: 850;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+}
+
+.home-hero h1 em {
+    color: var(--home-gold);
+    font-style: normal;
+}
+
+.home-hero-description {
+    max-width: 580px;
+    margin: 0;
+    color: rgba(255,255,255,.86);
+    font-size: 17px;
+    line-height: 1.85;
+}
+
+.home-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.home-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 49px;
+    padding: 0 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    transition: .25s ease;
+}
+
+.home-btn-primary {
+    background: var(--home-gold);
+    color: #17283b;
+}
+
+.home-btn-primary:hover {
+    background: #ffd16b;
+    color: #17283b;
+    transform: translateY(-3px);
+}
+
+.home-btn-outline {
+    border: 1px solid rgba(255,255,255,.65);
+    color: white;
+    background: rgba(255,255,255,.08);
+}
+
+.home-btn-outline:hover {
+    background: white;
+    color: var(--home-navy);
+}
+
+.home-hero-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 42px;
+    color: rgba(255,255,255,.78);
+    font-size: 13px;
+}
+
+.home-hero-note strong {
+    color: var(--home-gold);
+}
+
+/* QUICK INFORMATION */
+
+.home-quick-info {
+    position: relative;
+    z-index: 2;
+    margin-top: -35px;
+}
+
+.home-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 15px 45px rgba(10, 35, 62, .11);
+    overflow: hidden;
+}
+
+.home-info-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 25px 28px;
+    border-right: 1px solid #edf0f3;
+}
+
+.home-info-item:last-child {
+    border-right: 0;
+}
+
+.home-info-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: #fff5df;
+    color: #a66d08;
+    font-size: 22px;
+}
+
+.home-info-item h3 {
+    margin: 0 0 5px;
+    color: var(--home-navy);
+    font-size: 15px;
+}
+
+.home-info-item p {
+    margin: 0;
+    color: var(--home-muted);
+    font-size: 12px;
+}
+
+/* ABOUT */
+
+.home-about {
+    padding-top: 105px;
+    background: white;
+}
+
+.home-about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.home-about-image-wrap {
+    position: relative;
+    padding: 0 20px 20px 0;
+}
+
+.home-about-image-wrap::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 75%;
+    height: 75%;
+    border-radius: 12px;
+    background: #f5e5c2;
+}
+
+.home-about-image {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+    box-shadow: 0 14px 35px rgba(0,0,0,.13);
+}
+
+.home-about-content .home-eyebrow {
+    margin-bottom: 12px;
+}
+
+.home-about-content h2 {
+    margin: 0 0 20px;
+    color: var(--home-navy);
+    font-size: clamp(29px, 4vw, 40px);
+    line-height: 1.22;
+}
+
+.home-about-content p {
+    color: var(--home-muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.home-about-points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 25px 0 28px;
+}
+
+.home-about-point {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--home-navy);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.home-check {
+    display: grid;
+    place-items: center;
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #eaf5ec;
+    color: #278044;
+    font-size: 12px;
+}
+
+/* FEATURES */
+
+.home-features {
+    background: var(--home-cream);
+}
+
+.home-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.home-feature-card {
+    padding: 30px 26px;
+    border: 1px solid #eee9df;
+    border-radius: 10px;
+    background: white;
+    transition: .25s ease;
+}
+
+.home-feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(12, 39, 67, .09);
+    border-color: #e7c77f;
+}
+
+.home-feature-icon {
+    display: grid;
+    place-items: center;
+    width: 53px;
+    height: 53px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    background: #fff3d9;
+    font-size: 24px;
+}
+
+.home-feature-card h3 {
+    margin: 0 0 10px;
+    color: var(--home-navy);
+    font-size: 18px;
+}
+
+.home-feature-card p {
+    margin: 0;
+    color: var(--home-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* CLASSES */
+
+.home-classes {
+    background: white;
+}
+
+.home-class-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.home-class-card {
+    padding: 25px 12px;
+    text-align: center;
+    border: 1px solid #e9edf1;
+    border-radius: 10px;
+    background: white;
+    transition: .25s ease;
+}
+
+.home-class-card:hover {
+    border-color: var(--home-gold);
+    background: #fffaf0;
+    transform: translateY(-4px);
+}
+
+.home-class-number {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: var(--home-navy);
+    color: white;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.home-class-card p {
+    margin: 0;
+    color: var(--home-navy);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+/* DYNAMIC CARDS */
+
+.home-dynamic-section {
+    background: #f7f9fc;
+}
+
+.home-dynamic-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.home-person-card,
+.home-achievement-card,
+.home-gallery-card {
+    overflow: hidden;
+    border: 1px solid #e9edf1;
+    border-radius: 10px;
+    background: white;
+    transition: .25s ease;
+}
+
+.home-person-card:hover,
+.home-achievement-card:hover,
+.home-gallery-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(10,35,62,.09);
+}
+
+.home-person-photo {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: center top;
+    background: #e9eef4;
+}
+
+.home-person-placeholder {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 220px;
+    background: #eaf0f6;
+    color: var(--home-navy);
+    font-size: 55px;
+}
+
+.home-card-content {
+    padding: 20px;
+}
+
+.home-card-content h3 {
+    margin: 0 0 7px;
+    color: var(--home-navy);
+    font-size: 16px;
+}
+
+.home-card-content p {
+    margin: 0;
+    color: var(--home-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.home-card-tag {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #fff3d9;
+    color: #98630b;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.home-achievement-card {
+    padding: 24px;
+}
+
+.home-achievement-card h3 {
+    margin: 0 0 10px;
+    color: var(--home-navy);
+    font-size: 17px;
+}
+
+.home-achievement-card p {
+    margin: 0;
+    color: var(--home-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.home-achievement-date {
+    display: block;
+    margin-top: 14px;
+    color: #a36e13;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+/* GALLERY */
+
+.home-gallery {
+    background: white;
+}
+
+.home-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.home-gallery-card {
+    position: relative;
+    height: 230px;
+    cursor: pointer;
+}
+
+.home-gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .35s ease;
+}
+
+.home-gallery-card:hover img {
+    transform: scale(1.06);
+}
+
+.home-gallery-caption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 30px 15px 14px;
+    color: white;
+    font-size: 13px;
+    font-weight: 750;
+    background: linear-gradient(transparent, rgba(0,0,0,.78));
+}
+
+/* NOTICES */
+
+.home-notices {
+    background: var(--home-cream);
+}
+
+.home-notice-list {
+    max-width: 850px;
+    margin: auto;
+    display: grid;
+    gap: 13px;
+}
+
+.home-notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 23px;
+    border: 1px solid #eee9df;
+    border-radius: 9px;
+    background: white;
+}
+
+.home-notice h3 {
+    margin: 0 0 6px;
+    color: var(--home-navy);
+    font-size: 15px;
+}
+
+.home-notice p {
+    margin: 0;
+    color: var(--home-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.home-notice a {
+    flex-shrink: 0;
+    color: #a36e13;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+/* CTA */
+
+.home-cta {
+    padding: 75px 0;
+    background: var(--home-navy);
+    text-align: center;
+}
+
+.home-cta h2 {
+    margin: 0 0 14px;
+    color: white;
+    font-size: clamp(28px, 4vw, 40px);
+}
+
+.home-cta p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: rgba(255,255,255,.78);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.home-cta .home-btn {
+    margin-top: 25px;
+}
+
+/* EMPTY STATE */
+
+.home-empty {
+    grid-column: 1 / -1;
+    padding: 30px;
+    border: 1px dashed #d6dfe8;
+    border-radius: 10px;
+    color: var(--home-muted);
+    text-align: center;
+    font-size: 14px;
+}
+
+/* IMAGE LIGHTBOX */
+
+.home-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: rgba(0,0,0,.91);
+}
+
+.home-lightbox.active {
+    display: flex;
+}
+
+.home-lightbox img {
+    max-width: 95%;
+    max-height: 88vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.home-lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 36px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .home-hero {
+        min-height: 650px;
+    }
+
+    .home-about-grid {
+        gap: 35px;
+    }
+
+    .home-dynamic-grid,
+    .home-gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .home-class-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .home-section {
+        padding: 65px 0;
+    }
+
+    .home-hero {
+        min-height: 690px;
+        align-items: flex-end;
+    }
+
+    .home-hero-image {
+        object-position: center center;
+    }
+
+    .home-hero::after {
+        background:
+            linear-gradient(
+                180deg,
+                rgba(4, 23, 44, .22) 0%,
+                rgba(4, 23, 44, .48) 35%,
+                rgba(4, 23, 44, .94) 72%,
+                rgba(4, 23, 44, .98) 100%
+            );
+    }
+
+    .home-hero-content {
+        width: 90%;
+        padding: 250px 0 65px;
+    }
+
+    .home-hero h1 {
+        font-size: clamp(36px, 10vw, 49px);
+        letter-spacing: -.8px;
+    }
+
+    .home-hero-description {
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+    .home-hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .home-hero-buttons .home-btn {
+        width: 100%;
+    }
+
+    .home-hero-note {
+        margin-top: 25px;
+        font-size: 11px;
+    }
+
+    .home-quick-info {
+        margin-top: 0;
+        padding-top: 20px;
+        background: white;
+    }
+
+    .home-info-grid {
+        grid-template-columns: 1fr;
+        box-shadow: none;
+        border: 1px solid #edf0f3;
+    }
+
+    .home-info-item {
+        padding: 17px;
+        border-right: 0;
+        border-bottom: 1px solid #edf0f3;
+    }
+
+    .home-info-item:last-child {
+        border-bottom: 0;
+    }
+
+    .home-about {
+        padding-top: 65px;
+    }
+
+    .home-about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .home-about-image {
+        height: 280px;
+    }
+
+    .home-about-content h2 {
+        font-size: 31px;
+    }
+
+    .home-feature-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .home-feature-card {
+        padding: 24px;
+    }
+
+    .home-class-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .home-dynamic-grid,
+    .home-gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .home-person-photo,
+    .home-person-placeholder {
+        height: 170px;
+    }
+
+    .home-card-content {
+        padding: 14px;
+    }
+
+    .home-card-content h3 {
+        font-size: 14px;
+    }
+
+    .home-gallery-card {
+        height: 165px;
+    }
+
+    .home-notice {
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    .home-notice a {
+        font-size: 11px;
+    }
+
+    .home-cta {
+        padding: 60px 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .home-hero {
+        min-height: 650px;
+    }
+
+    .home-hero-content {
+        padding-top: 220px;
+    }
+
+    .home-hero h1 {
+        font-size: 34px;
+    }
+
+    .home-about-points {
+        grid-template-columns: 1fr;
+    }
+
+    .home-dynamic-grid,
+    .home-gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-gallery-card {
+        height: 220px;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+<main class="home-page">
+
+    <!-- HERO SECTION -->
+    <section class="home-hero">
+
+        <img
+            class="home-hero-image"
+            src="{% static 'images/school-building.jpeg' %}"
+            alt="Jan Seva Shiksha Niketan school building"
+            fetchpriority="high"
+        >
+
+        <div class="home-hero-content">
+
+            <div class="home-hero-label">
+                <span></span>
+                WELCOME TO OUR SCHOOL
+            </div>
+
+            <h1>
+                Building Bright
+                <em>Futures</em>
+                Through Education
+            </h1>
+
+            <p class="home-hero-description">
+                Welcome to Jan Seva Shiksha Niketan, Mehnajpur.
+                We believe that every child deserves quality education,
+                proper guidance and an opportunity to achieve their dreams.
+            </p>
+
+            <div class="home-hero-buttons">
+                <a href="{% url 'website:about' %}" class="home-btn home-btn-primary">
+                    Discover Our School →
+                </a>
+
+                <a href="{% url 'website:contact' %}" class="home-btn home-btn-outline">
+                    Contact Us
+                </a>
+            </div>
+
+            <div class="home-hero-note">
+                <strong>LEARN</strong> • GROW • EXCEL
+                <span>|</span>
+                Education for a brighter tomorrow
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- QUICK INFORMATION -->
+    <section class="home-quick-info">
+        <div class="home-container">
+            <div class="home-info-grid">
+
+                <div class="home-info-item">
+                    <div class="home-info-icon">📚</div>
+                    <div>
+                        <h3>Classes 1 to 10</h3>
+                        <p>Learning at every stage</p>
+                    </div>
+                </div>
+
+                <div class="home-info-item">
+                    <div class="home-info-icon">🎓</div>
+                    <div>
+                        <h3>Hindi Medium</h3>
+                        <p>Education in a familiar language</p>
+                    </div>
+                </div>
+
+                <div class="home-info-item">
+                    <div class="home-info-icon">📍</div>
+                    <div>
+                        <h3>Mehnajpur</h3>
+                        <p>Jan Seva Shiksha Niketan</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="home-section home-about">
+        <div class="home-container">
+
+            <div class="home-about-grid">
+
+                <div class="home-about-image-wrap">
+                    <img
+                        src="{% static 'images/wall(1).jpeg' %}"
+                        alt="School educational artwork"
+                        class="home-about-image"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="home-about-content">
+
+                    <span class="home-eyebrow">ABOUT OUR SCHOOL</span>
+
+                    <h2>
+                        Education That Builds
+                        Knowledge and Character
+                    </h2>
+
+                    <p>
+                        Jan Seva Shiksha Niketan is committed to providing
+                        a supportive learning environment where students
+                        can develop knowledge, confidence and good values.
+                    </p>
+
+                    <p>
+                        Our aim is to encourage curiosity, discipline,
+                        creativity and a love for learning in every student.
+                    </p>
+
+                    <div class="home-about-points">
+                        <div class="home-about-point">
+                            <span class="home-check">✓</span>
+                            Quality Education
+                        </div>
+
+                        <div class="home-about-point">
+                            <span class="home-check">✓</span>
+                            Student Development
+                        </div>
+
+                        <div class="home-about-point">
+                            <span class="home-check">✓</span>
+                            Dedicated Teaching
+                        </div>
+
+                        <div class="home-about-point">
+                            <span class="home-check">✓</span>
+                            Positive Environment
+                        </div>
+                    </div>
+
+                    <a href="{% url 'website:about' %}" class="home-btn home-btn-primary">
+                        Know More About Us →
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- WHY CHOOSE US -->
+    <section class="home-section home-features">
+        <div class="home-container">
+
+            <div class="home-section-heading">
+                <span class="home-eyebrow">WHY CHOOSE US</span>
+                <h2>A Place to Learn and Grow</h2>
+                <p>
+                    We focus on creating a learning environment that
+                    supports students in their academic and personal growth.
+                </p>
+            </div>
+
+            <div class="home-feature-grid">
+
+                <div class="home-feature-card">
+                    <div class="home-feature-icon">📖</div>
+                    <h3>Quality Education</h3>
+                    <p>
+                        Focused learning and strong educational foundations
+                        to help students understand concepts clearly.
+                    </p>
+                </div>
+
+                <div class="home-feature-card">
+                    <div class="home-feature-icon">👩‍🏫</div>
+                    <h3>Dedicated Teachers</h3>
+                    <p>
+                        Guidance and support to help students learn,
+                        improve and build confidence.
+                    </p>
+                </div>
+
+                <div class="home-feature-card">
+                    <div class="home-feature-icon">🌱</div>
+                    <h3>Overall Development</h3>
+                    <p>
+                        Encouraging discipline, creativity, communication
+                        and positive values.
+                    </p>
+                </div>
+
+                <div class="home-feature-card">
+                    <div class="home-feature-icon">🏆</div>
+                    <h3>Academic Excellence</h3>
+                    <p>
+                        Motivating students to work consistently
+                        and achieve their academic goals.
+                    </p>
+                </div>
+
+                <div class="home-feature-card">
+                    <div class="home-feature-icon">🤝</div>
+                    <h3>Positive Environment</h3>
+                    <p>
+                        A welcoming atmosphere where students can
+                        participate and learn with confidence.
+                    </p>
+                </div>
+
+                <div class="home-feature-card">
+                    <div class="home-feature-icon">🚀</div>
+                    <h3>Future Ready Learning</h3>
+                    <p>
+                        Building essential knowledge and skills
+                        for future opportunities.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CLASSES -->
+    <section class="home-section home-classes">
+        <div class="home-container">
+
+            <div class="home-section-heading">
+                <span class="home-eyebrow">ACADEMIC PROGRAMME</span>
+                <h2>Classes We Offer</h2>
+                <p>
+                    We provide school education from Class 1 to Class 10,
+                    helping students build a strong academic foundation.
+                </p>
+            </div>
+
+            <div class="home-class-grid">
+
+                {% for class_num in "123456789" %}
+                <div class="home-class-card">
+                    <div class="home-class-number">{{ forloop.counter }}</div>
+                    <p>Class {{ forloop.counter }}</p>
+                </div>
+                {% endfor %}
+
+                <div class="home-class-card">
+                    <div class="home-class-number">10</div>
+                    <p>Class 10</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- TEACHERS -->
+    <section class="home-section home-dynamic-section">
+        <div class="home-container">
+
+            <div class="home-section-heading">
+                <span class="home-eyebrow">OUR FACULTY</span>
+                <h2>Meet Our Teachers</h2>
+                <p>
+                    Teachers guide students towards knowledge,
+                    confidence and success.
+                </p>
+            </div>
+
+            <div class="home-dynamic-grid">
+
+                {% for teacher in teachers %}
+                <div class="home-person-card">
+
+                    {% if teacher.photo %}
+                    <img
+                        src="{{ teacher.photo.url }}"
+                        alt="{{ teacher.name }}"
+                        class="home-person-photo"
+                        loading="lazy"
+                    >
+                    {% else %}
+                    <div class="home-person-placeholder">👨‍🏫</div>
+                    {% endif %}
+
+                    <div class="home-card-content">
+                        <h3>{{ teacher.name }}</h3>
+                        <p>{{ teacher.subject }}</p>
+
+                        {% if teacher.qualification %}
+                        <span class="home-card-tag">
+                            {{ teacher.qualification }}
+                        </span>
+                        {% endif %}
+
+                        {% if teacher.is_principal %}
+                        <span class="home-card-tag">Principal</span>
+                        {% endif %}
+                    </div>
+
+                </div>
+                {% empty %}
+                <div class="home-empty">
+                    Teacher information will be updated soon.
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <div style="text-align:center; margin-top:32px;">
+                <a href="{% url 'website:teachers' %}" class="home-btn home-btn-primary">
+                    View All Teachers →
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- TOPPERS -->
+    <section class="home-section home-classes">
+        <div class="home-container">
+
+            <div class="home-section-heading">
+                <span class="home-eyebrow">STUDENT ACHIEVEMENTS</span>
+                <h2>Our Student Achievers</h2>
+                <p>
+                    Celebrating the hard work and academic achievements
+                    of our students.
+                </p>
+            </div>
+
+            <div class="home-dynamic-grid">
+
+                {% for topper in toppers %}
+                <div class="home-person-card">
+
+                    {% if topper.photo %}
+                    <img
+                        src="{{ topper.photo.url }}"
+                        alt="{{ topper.student_name }}"
+                        class="home-person-photo"
+                        loading="lazy"
+                    >
+                    {% else %}
+                    <div class="home-person-placeholder">🎓</div>
+                    {% endif %}
+
+                    <div class="home-card-content">
+                        <h3>{{ topper.student_name }}</h3>
+
+                        <p>
+                            Class {{ topper.class_name }}
+                            · {{ topper.academic_year }}
+                        </p>
+
+                        <span class="home-card-tag">
+                            {{ topper.percentage|default:"—" }}% Marks
+                        </span>
+                    </div>
+
+                </div>
+                {% empty %}
+                <div class="home-empty">
+                    Student achievements will be displayed here.
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <div style="text-align:center; margin-top:32px;">
+                <a href="{% url 'website:achievements' %}" class="home-btn home-btn-primary">
+                    View Achievements →
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ACHIEVEMENTS -->
+    <section class="home-section home-dynamic-section">
+        <div class="home-container">
+
+            <div class="home-section-heading">
+                <span class="home-eyebrow">OUR PROGRESS</span>
+                <h2>School Achievements</h2>
+                <p>
+                    Important moments, activities and achievements
+                    from our school journey.
+                </p>
+            </div>
+
+            <div class="home-dynamic-grid">
+
+                {% for achievement in achievements %}
+                <div class="home-achievement-card">
+
+                    {% if achievement.category %}
+                    <span class="home-card-tag">
+                        {{ achievement.category }}
+                    </span>
+                    {% endif %}
+
+                    <h3 style="margin-top:15px;">
+                        {{ achievement.title }}
+                    </h3>
+
+                    <p>{{ achievement.description|truncatewords:25 }}</p>
+
+                    {% if achievement.achievement_date %}
+                    <span class="home-achievement-date">
+                        {{ achievement.achievement_date|date:"d M Y" }}
+                    </span>
+                    {% endif %}
+
+                </div>
+                {% empty %}
+                <div class="home-empty">
+                    School achievements will be updated soon.
+                </div>
+                {% endfor %}
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- GALLERY -->
+    <section class="home-section home-gallery">
+        <div class="home-container">
+
+            <div class="home-section-heading">
+                <span class="home-eyebrow">SCHOOL LIFE</span>
+                <h2>Glimpses of Our School</h2>
+                <p>
+                    Explore photographs and memorable moments
+                    from our school.
+                </p>
+            </div>
+
+            <div class="home-gallery-grid">
+
+                {% for gallery_image in gallery_images %}
+                <div
+                    class="home-gallery-card"
+                    data-image="{{ gallery_image.image.url }}"
+                    data-title="{{ gallery_image.title|escape }}"
+                >
+                    <img
+                        src="{{ gallery_image.image.url }}"
+                        alt="{{ gallery_image.title }}"
+                        loading="lazy"
+                    >
+
+                    <div class="home-gallery-caption">
+                        {{ gallery_image.title }}
+                    </div>
+                </div>
+                {% empty %}
+                <div class="home-empty">
+                    School photographs will be added soon.
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <div style="text-align:center; margin-top:32px;">
+                <a href="{% url 'website:gallery' %}" class="home-btn home-btn-primary">
+                    Explore Gallery →
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- NOTICES -->
+    <section class="home-section home-notices">
+        <div class="home-container">
+
+            <div class="home-section-heading">
+                <span class="home-eyebrow">LATEST UPDATES</span>
+                <h2>School Notices & Announcements</h2>
+                <p>
+                    Stay informed about important school announcements
+                    and updates.
+                </p>
+            </div>
+
+            <div class="home-notice-list">
+
+                {% for notice in notices %}
+                <div class="home-notice">
+
+                    <div>
+                        <h3>{{ notice.title }}</h3>
+                        <p>{{ notice.description|truncatewords:25 }}</p>
+                        <p style="margin-top:7px;">
+                            {{ notice.published_date|date:"d M Y" }}
+                        </p>
+                    </div>
+
+                    {% if notice.document %}
+                    <a href="{{ notice.document.url }}" target="_blank">
+                        View Document →
+                    </a>
+                    {% endif %}
+
+                </div>
+                {% empty %}
+                <div class="home-empty">
+                    There are no new announcements at the moment.
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <div style="text-align:center; margin-top:30px;">
+                <a href="{% url 'website:notices' %}" class="home-btn home-btn-primary">
+                    View All Notices →
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CONTACT CTA -->
+    <section class="home-cta">
+        <div class="home-container">
+
+            <h2>Let's Build a Brighter Future Together</h2>
+
+            <p>
+                Education is the foundation of a better tomorrow.
+                Get in touch with Jan Seva Shiksha Niketan
+                for school-related information.
+            </p>
+
+            <a href="{% url 'website:contact' %}" class="home-btn home-btn-primary">
+                Get in Touch →
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- GALLERY LIGHTBOX -->
+    <div class="home-lightbox" id="homeLightbox">
+        <button
+            type="button"
+            class="home-lightbox-close"
+            id="homeLightboxClose"
+            aria-label="Close image"
+        >&times;</button>
+
+        <img src="" alt="School gallery photograph" id="homeLightboxImage">
+    </div>
+
+</main>
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const galleryCards = document.querySelectorAll(".home-gallery-card");
+    const lightbox = document.getElementById("homeLightbox");
+    const lightboxImage = document.getElementById("homeLightboxImage");
+    const closeButton = document.getElementById("homeLightboxClose");
+
+    galleryCards.forEach(function (card) {
+        card.addEventListener("click", function () {
+            const imageUrl = card.dataset.image;
+
+            if (imageUrl) {
+                lightboxImage.src = imageUrl;
+                lightbox.classList.add("active");
+            }
+        });
+    });
+
+    function closeLightbox() {
+        lightbox.classList.remove("active");
+        lightboxImage.src = "";
+    }
+
+    closeButton.addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeLightbox();
+        }
+    });
+
+});
+</script>
+{% endblock %}
