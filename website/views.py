@@ -1,21 +1,14 @@
 
 from django.shortcuts import render
-from .models import (
-    Teacher,
-    StudentTopper,
-    SchoolAchievement,
-    SchoolNotice,
-    GalleryImage,
-)
 
 
 def home(request):
     context = {
-        'teachers': Teacher.objects.filter(is_active=True)[:4],
-        'toppers': StudentTopper.objects.filter(is_active=True)[:5],
-        'achievements': SchoolAchievement.objects.filter(is_active=True)[:3],
-        'notices': SchoolNotice.objects.filter(is_active=True)[:4],
-        'gallery_images': GalleryImage.objects.filter(is_active=True)[:4],
+        'teachers': [],
+        'toppers': [],
+        'achievements': [],
+        'notices': [],
+        'gallery_images': [],
     }
     return render(request, 'public/home.html', context)
 
@@ -26,31 +19,28 @@ def about(request):
 
 def achievements(request):
     context = {
-        'toppers': StudentTopper.objects.filter(is_active=True),
-        'achievements': SchoolAchievement.objects.filter(is_active=True),
+        'toppers': [],
+        'achievements': [],
     }
     return render(request, 'public/achievements.html', context)
 
 
 def teachers(request):
-    context = {
-        'teachers': Teacher.objects.filter(is_active=True),
-    }
-    return render(request, 'public/teachers.html', context)
+    return render(request, 'public/teachers.html', {
+        'teachers': [],
+    })
 
 
 def gallery(request):
-    context = {
-        'gallery_images': GalleryImage.objects.filter(is_active=True),
-    }
-    return render(request, 'public/gallery.html', context)
+    return render(request, 'public/gallery.html', {
+        'gallery_images': [],
+    })
 
 
 def notices(request):
-    context = {
-        'notices': SchoolNotice.objects.filter(is_active=True),
-    }
-    return render(request, 'public/notices.html', context)
+    return render(request, 'public/notices.html', {
+        'notices': [],
+    })
 
 
 def contact(request):
