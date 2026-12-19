@@ -47,25 +47,35 @@ def gallery(request):
     })
 
 
+from django.shortcuts import render
+from django.core.paginator import Paginator
+from django.db.models import Q
+from django.db import OperationalError, DatabaseError
+
+from .models import SchoolNotice
+
+
 def notices(request):
-
-    notice_list = SchoolNotice.objects.filter(is_active=True)
-
     category = request.GET.get('category', '').strip()
     search = request.GET.get('q', '').strip()
 
-    if category in dict(SchoolNotice.CATEGORY_CHOICES):
-        notice_list = notice_list.filter(category=category)
+    try:
+        notice_list = SchoolNotice.objects.filter(is_active=True)
 
-    if search:
-        notice_list = notice_list.filter(
-            Q(title__icontains=search) |
-            Q(description__icontains=search)
-        )
+        if category in dict(SchoolNotice.CATEGORY_CHOICES):
+            notice_list = notice_list.filter(category=category)
 
-    paginator = Paginator(notice_list, 9)
+        if search:
+            notice_list = notice_list.filter(
+                Q(title__icontains=search) |
+                Q(description__icontains=search)
+            )
 
-    page_obj = paginator.get_page(request.GET.get('page'))
+        paginator = Paginator(notice_list, 9)
+        page_obj = paginator.get_page(request.GET.get('page'))
+
+    except (OperationalError, DatabaseError):
+        page_obj = Paginator([], 9).get_page(1)
 
     context = {
         'page_obj': page_obj,
@@ -75,7 +85,6 @@ def notices(request):
     }
 
     return render(request, 'public/notices.html', context)
-
 
 def contact(request):
     return render(request, 'public/contact.html')
