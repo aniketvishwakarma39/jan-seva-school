@@ -1,0 +1,873 @@
+
+{% extends 'public/base.html' %}
+
+{% block title %}School Notices & Announcements | Jan Seva Shiksha Niketan{% endblock %}
+
+{% block extra_css %}
+<style>
+
+/* =========================
+   HERO
+========================= */
+
+.notice-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 145px 0 75px;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255,194,26,.15), transparent 28%),
+        linear-gradient(120deg, #061b32, #123e68);
+    color: white;
+}
+
+.notice-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.notice-tag {
+    display: inline-block;
+    margin-bottom: 17px;
+    padding: 8px 15px;
+    border: 1px solid rgba(255,194,26,.4);
+    border-radius: 30px;
+    color: #ffc21a;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.notice-hero h1 {
+    margin-bottom: 14px;
+    color: white;
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 800;
+}
+
+.notice-hero p {
+    max-width: 600px;
+    margin: auto;
+    color: rgba(255,255,255,.75);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.notice-breadcrumb {
+    margin-top: 18px;
+    color: #ffc21a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   NOTICE MAIN
+========================= */
+
+.notice-main {
+    min-height: 500px;
+    padding: 75px 0 85px;
+    background: #f7f9fc;
+}
+
+.notice-heading {
+    margin-bottom: 30px;
+}
+
+.notice-heading span {
+    color: #bd8700;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.notice-heading h2 {
+    margin: 9px 0;
+    color: #092747;
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 800;
+}
+
+.notice-heading p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   SEARCH
+========================= */
+
+.notice-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.notice-search {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    max-width: 450px;
+    gap: 10px;
+    padding: 5px 7px 5px 15px;
+    border: 1px solid #e3e9f0;
+    border-radius: 8px;
+    background: white;
+}
+
+.notice-search input {
+    width: 100%;
+    padding: 10px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #26374a;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.notice-search button {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 6px;
+    background: #092747;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.notice-count {
+    color: #718096;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+
+/* =========================
+   FILTERS
+========================= */
+
+.notice-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 35px;
+}
+
+.filter-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 16px;
+    border: 1px solid #e3e9f0;
+    border-radius: 30px;
+    background: white;
+    color: #526174;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .25s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    border-color: #092747;
+    background: #092747;
+    color: white;
+}
+
+
+/* =========================
+   IMPORTANT NOTICE
+========================= */
+
+.important-notice {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 30px;
+    padding: 20px 23px;
+    border: 1px solid #f0d58b;
+    border-left: 5px solid #ffc21a;
+    border-radius: 9px;
+    background: #fffaf0;
+}
+
+.important-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 45px;
+    height: 45px;
+    border-radius: 9px;
+    background: #fff0c2;
+    color: #a87600;
+    font-size: 20px;
+}
+
+.important-notice h3 {
+    margin-bottom: 5px;
+    color: #092747;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.important-notice p {
+    color: #718096;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   NOTICE CARDS
+========================= */
+
+.notice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.notice-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 25px;
+    border: 1px solid #e7ecf1;
+    border-radius: 11px;
+    background: white;
+    box-shadow: 0 7px 25px rgba(20,45,75,.035);
+    transition: .3s;
+}
+
+.notice-card:hover {
+    transform: translateY(-5px);
+    border-color: #d5dee8;
+    box-shadow: 0 14px 30px rgba(20,45,75,.09);
+}
+
+.notice-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 19px;
+}
+
+.notice-category {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 30px;
+    background: #edf3f9;
+    color: #123e68;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.important-badge {
+    color: #bd8700;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.notice-date {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 12px;
+    color: #718096;
+    font-size: 11px;
+}
+
+.notice-card h3 {
+    margin-bottom: 12px;
+    color: #092747;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.notice-description {
+    display: -webkit-box;
+    overflow: hidden;
+    min-height: 65px;
+    margin-bottom: 20px;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.8;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow-wrap: anywhere;
+}
+
+.notice-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 17px;
+    border-top: 1px solid #edf0f4;
+}
+
+.notice-document {
+    color: #092747;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.notice-document:hover {
+    color: #bd8700;
+}
+
+.no-document {
+    color: #a0aab7;
+    font-size: 10px;
+}
+
+.notice-id {
+    color: #a0aab7;
+    font-size: 10px;
+}
+
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty-notices {
+    padding: 65px 20px;
+    border: 1px dashed #d5dee8;
+    border-radius: 12px;
+    background: white;
+    text-align: center;
+}
+
+.empty-icon {
+    margin-bottom: 15px;
+    color: #bdc8d5;
+    font-size: 42px;
+}
+
+.empty-notices h3 {
+    margin-bottom: 9px;
+    color: #092747;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.empty-notices p {
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.clear-filter {
+    display: inline-block;
+    margin-top: 17px;
+    padding: 11px 19px;
+    border-radius: 6px;
+    background: #092747;
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+
+/* =========================
+   PAGINATION
+========================= */
+
+.notice-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 45px;
+}
+
+.page-link {
+    display: grid;
+    place-items: center;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid #e3e9f0;
+    border-radius: 6px;
+    background: white;
+    color: #092747;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.page-link:hover,
+.page-link.active {
+    border-color: #092747;
+    background: #092747;
+    color: white;
+}
+
+
+/* =========================
+   BOTTOM CTA
+========================= */
+
+.notice-bottom {
+    margin-top: 55px;
+    padding: 28px;
+    border-radius: 11px;
+    background: #092747;
+    color: white;
+}
+
+.notice-bottom-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.notice-bottom h3 {
+    margin-bottom: 7px;
+    color: white;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.notice-bottom p {
+    color: rgba(255,255,255,.7);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.notice-bottom a {
+    flex-shrink: 0;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 950px) {
+
+    .notice-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    .notice-hero {
+        padding: 125px 0 55px;
+    }
+
+    .notice-main {
+        padding: 55px 0;
+    }
+
+    .notice-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .notice-search {
+        max-width: 100%;
+    }
+
+    .notice-count {
+        white-space: normal;
+    }
+
+    .notice-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .notice-card {
+        padding: 22px;
+    }
+
+    .notice-bottom-inner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .important-notice {
+        align-items: flex-start;
+        padding: 17px;
+    }
+
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="notice-hero">
+
+    <div class="container notice-hero-content reveal">
+
+        <span class="notice-tag">
+            School Updates & Announcements
+        </span>
+
+        <h1>Notice Board</h1>
+
+        <p>
+            Stay updated with the latest announcements,
+            examination schedules, admission updates,
+            holidays and important school information.
+        </p>
+
+        <div class="notice-breadcrumb">
+            Home &nbsp; / &nbsp; Notices
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     NOTICES
+========================= -->
+
+<section class="notice-main">
+
+    <div class="container">
+
+
+        <div class="notice-heading reveal">
+
+            <span>Latest Information</span>
+
+            <h2>School Notices & Announcements</h2>
+
+            <p>
+                All important school updates and announcements
+                in one place.
+            </p>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <form method="GET" class="notice-toolbar">
+
+            <div class="notice-search">
+
+                <input
+                    type="search"
+                    name="q"
+                    value="{{ search_query }}"
+                    placeholder="Search notices..."
+                    aria-label="Search notices"
+                >
+
+                {% if selected_category %}
+                    <input
+                        type="hidden"
+                        name="category"
+                        value="{{ selected_category }}"
+                    >
+                {% endif %}
+
+                <button type="submit">
+                    Search
+                </button>
+
+            </div>
+
+            <div class="notice-count">
+                Showing {{ page_obj.start_index|default:0 }}
+                – {{ page_obj.end_index|default:0 }}
+                of {{ page_obj.paginator.count }} notices
+            </div>
+
+        </form>
+
+
+        <!-- CATEGORY FILTERS -->
+
+        <div class="notice-filters">
+
+            <a
+                href="{% url 'website:notices' %}"
+                class="filter-btn {% if not selected_category %}active{% endif %}"
+            >
+                All Notices
+            </a>
+
+            {% for value, label in categories %}
+
+                <a
+                    href="?category={{ value|urlencode }}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}"
+                    class="filter-btn {% if selected_category == value %}active{% endif %}"
+                >
+                    {{ label }}
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- IMPORTANT NOTICE -->
+
+        {% for notice in page_obj %}
+
+            {% if notice.is_important %}
+
+                <div class="important-notice reveal">
+
+                    <div class="important-icon">
+                        !
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Important Announcement:
+                            {{ notice.title }}
+                        </h3>
+
+                        <p>
+                            {{ notice.description|truncatewords:25 }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+        <!-- NOTICE CARDS -->
+
+        {% if page_obj %}
+
+            <div class="notice-grid">
+
+                {% for notice in page_obj %}
+
+                    <article class="notice-card reveal">
+
+                        <div class="notice-card-top">
+
+                            <span class="notice-category">
+                                {{ notice.get_category_display }}
+                            </span>
+
+                            {% if notice.is_important %}
+
+                                <span class="important-badge">
+                                    ★ IMPORTANT
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="notice-date">
+
+                            <span>▣</span>
+
+                            {{ notice.published_date|date:"d M, Y" }}
+
+                        </div>
+
+
+                        <h3>
+                            {{ notice.title }}
+                        </h3>
+
+
+                        <p class="notice-description">
+                            {{ notice.description|linebreaksbr }}
+                        </p>
+
+
+                        <div class="notice-card-bottom">
+
+                            {% if notice.document %}
+
+                                <a
+                                    href="{{ notice.document.url }}"
+                                    class="notice-document"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    ↓ View / Download PDF
+                                </a>
+
+                            {% else %}
+
+                                <span class="no-document">
+                                    No attachment
+                                </span>
+
+                            {% endif %}
+
+
+                            <span class="notice-id">
+                                School Notice
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- PAGINATION -->
+
+            {% if page_obj.has_other_pages %}
+
+                <div class="notice-pagination">
+
+                    {% if page_obj.has_previous %}
+
+                        <a
+                            class="page-link"
+                            href="?page={{ page_obj.previous_page_number }}{% if selected_category %}&category={{ selected_category|urlencode }}{% endif %}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}"
+                        >
+                            ←
+                        </a>
+
+                    {% endif %}
+
+
+                    {% for num in page_obj.paginator.page_range %}
+
+                        {% if page_obj.number == num %}
+
+                            <span class="page-link active">
+                                {{ num }}
+                            </span>
+
+                        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+
+                            <a
+                                class="page-link"
+                                href="?page={{ num }}{% if selected_category %}&category={{ selected_category|urlencode }}{% endif %}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}"
+                            >
+                                {{ num }}
+                            </a>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+
+                    {% if page_obj.has_next %}
+
+                        <a
+                            class="page-link"
+                            href="?page={{ page_obj.next_page_number }}{% if selected_category %}&category={{ selected_category|urlencode }}{% endif %}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}"
+                        >
+                            →
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+
+        {% else %}
+
+
+            <!-- EMPTY STATE -->
+
+            <div class="empty-notices reveal">
+
+                <div class="empty-icon">
+                    ▤
+                </div>
+
+                <h3>No Notices Available</h3>
+
+                <p>
+                    There are currently no notices to display.
+                    Please check again later for new announcements.
+                </p>
+
+                {% if selected_category or search_query %}
+
+                    <a
+                        href="{% url 'website:notices' %}"
+                        class="clear-filter"
+                    >
+                        Clear Search & Filters
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- BOTTOM CTA -->
+
+        <div class="notice-bottom reveal">
+
+            <div class="notice-bottom-inner">
+
+                <div>
+
+                    <h3>Have Questions About a Notice?</h3>
+
+                    <p>
+                        Contact our school for additional information
+                        or clarification.
+                    </p>
+
+                </div>
+
+                <a
+                    href="{% url 'website:contact' %}"
+                    class="btn"
+                >
+                    Contact School →
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+{% endblock %}

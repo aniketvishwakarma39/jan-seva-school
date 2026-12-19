@@ -1,5 +1,15 @@
 
 from django.shortcuts import render
+from django.core.paginator import Paginator
+from django.db.models import Q
+
+from .models import (
+    Teacher,
+    StudentTopper,
+    SchoolAchievement,
+    SchoolNotice,
+    GalleryImage,
+)
 
 
 def home(request):
@@ -38,9 +48,33 @@ def gallery(request):
 
 
 def notices(request):
-    return render(request, 'public/notices.html', {
-        'notices': [],
-    })
+
+    notice_list = SchoolNotice.objects.filter(is_active=True)
+
+    category = request.GET.get('category', '').strip()
+    search = request.GET.get('q', '').strip()
+
+    if category in dict(SchoolNotice.CATEGORY_CHOICES):
+        notice_list = notice_list.filter(category=category)
+
+    if search:
+        notice_list = notice_list.filter(
+            Q(title__icontains=search) |
+            Q(description__icontains=search)
+        )
+
+    paginator = Paginator(notice_list, 9)
+
+    page_obj = paginator.get_page(request.GET.get('page'))
+
+    context = {
+        'page_obj': page_obj,
+        'categories': SchoolNotice.CATEGORY_CHOICES,
+        'selected_category': category,
+        'search_query': search,
+    }
+
+    return render(request, 'public/notices.html', context)
 
 
 def contact(request):
@@ -49,6 +83,3 @@ def contact(request):
 
 def developer(request):
     return render(request, 'public/developer.html')
-
-def contact(request):
-    return render(request, 'public/contact.html')

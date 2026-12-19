@@ -1,5 +1,7 @@
 
 from django.db import models
+from django.core.validators import FileExtensionValidator
+from django.utils import timezone
 
 
 class Teacher(models.Model):
@@ -30,7 +32,10 @@ class StudentTopper(models.Model):
     marks_obtained = models.DecimalField(max_digits=7, decimal_places=2)
     total_marks = models.DecimalField(max_digits=7, decimal_places=2)
     percentage = models.DecimalField(
-        max_digits=5, decimal_places=2, blank=True, null=True
+        max_digits=5,
+        decimal_places=2,
+        blank=True,
+        null=True
     )
     rank = models.PositiveIntegerField(default=1)
     photo = models.ImageField(upload_to='toppers/', blank=True, null=True)
@@ -48,7 +53,10 @@ class StudentTopper(models.Model):
         super().save(*args, **kwargs)
 
     def __str__(self):
-        return f"{self.student_name} - Class {self.class_name} ({self.academic_year})"
+        return (
+            f"{self.student_name} - Class {self.class_name} "
+            f"({self.academic_year})"
+        )
 
 
 class SchoolAchievement(models.Model):
@@ -57,7 +65,9 @@ class SchoolAchievement(models.Model):
     description = models.TextField()
     achievement_date = models.DateField(blank=True, null=True)
     image = models.ImageField(
-        upload_to='achievements/', blank=True, null=True
+        upload_to='achievements/',
+        blank=True,
+        null=True
     )
     is_active = models.BooleanField(default=True)
 
@@ -69,16 +79,47 @@ class SchoolAchievement(models.Model):
 
 
 class SchoolNotice(models.Model):
+
+    CATEGORY_CHOICES = [
+        ('Admission', 'Admission'),
+        ('Examination', 'Examination'),
+        ('Holiday', 'Holiday'),
+        ('Event', 'Events & Activities'),
+        ('Parent', 'Parent Notice'),
+        ('General', 'General'),
+    ]
+
     title = models.CharField(max_length=200)
-    description = models.TextField()
-    published_date = models.DateField(auto_now_add=True)
-    document = models.FileField(
-        upload_to='notices/', blank=True, null=True
+
+    category = models.CharField(
+        max_length=30,
+        choices=CATEGORY_CHOICES,
+        default='General'
     )
+
+    description = models.TextField()
+
+    published_date = models.DateField(
+        default=timezone.localdate
+    )
+
+    document = models.FileField(
+        upload_to='notices/',
+        blank=True,
+        null=True,
+        validators=[FileExtensionValidator(['pdf'])]
+    )
+
+    is_important = models.BooleanField(default=False)
+
     is_active = models.BooleanField(default=True)
 
+    created_at = models.DateTimeField(auto_now_add=True)
+
     class Meta:
-        ordering = ['-published_date', '-id']
+        ordering = ['-is_important', '-published_date', '-created_at']
+        verbose_name = 'School Notice'
+        verbose_name_plural = 'School Notices'
 
     def __str__(self):
         return self.title
