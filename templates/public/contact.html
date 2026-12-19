@@ -1,0 +1,1053 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Contact Us | Jan Seva Shiksha Niketan{% endblock %}
+
+{% block extra_css %}
+<style>
+
+/* =========================
+   CONTACT HERO
+========================= */
+
+.contact-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 150px 0 75px;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255,194,26,.16), transparent 28%),
+        linear-gradient(120deg, #061b32, #123e68);
+    color: white;
+}
+
+.contact-hero::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    right: -100px;
+    bottom: -180px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px rgba(255,255,255,.025),
+        0 0 0 70px rgba(255,255,255,.025);
+}
+
+.contact-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.hero-tag {
+    display: inline-block;
+    margin-bottom: 17px;
+    padding: 8px 15px;
+    border: 1px solid rgba(255,194,26,.4);
+    border-radius: 30px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.contact-hero h1 {
+    margin-bottom: 14px;
+    color: white;
+    font-size: clamp(34px, 5vw, 53px);
+    font-weight: 800;
+}
+
+.contact-hero p {
+    max-width: 590px;
+    margin: auto;
+    color: rgba(255,255,255,.75);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.breadcrumb {
+    margin-top: 18px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   MAIN CONTACT SECTION
+========================= */
+
+.contact-main {
+    padding: 85px 0;
+    background: #f7f9fc;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: .85fr 1.35fr;
+    gap: 30px;
+    align-items: stretch;
+}
+
+
+/* =========================
+   CONTACT INFORMATION
+========================= */
+
+.contact-info {
+    padding: 35px;
+    border-radius: 14px;
+    background: var(--navy);
+    color: white;
+    box-shadow: 0 15px 40px rgba(9,39,71,.13);
+}
+
+.contact-info h2 {
+    margin-bottom: 12px;
+    color: white;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.contact-info > p {
+    margin-bottom: 32px;
+    color: rgba(255,255,255,.68);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.info-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 9px;
+    background: rgba(255,194,26,.13);
+    color: var(--gold);
+    font-size: 21px;
+}
+
+.info-item h3 {
+    margin-bottom: 7px;
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.info-item p {
+    color: rgba(255,255,255,.7);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 10px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.map-link:hover {
+    color: white;
+}
+
+.contact-note {
+    margin-top: 30px;
+    padding: 17px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 9px;
+    background: rgba(255,255,255,.05);
+    color: rgba(255,255,255,.75);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   CONTACT FORM
+========================= */
+
+.contact-form-card {
+    padding: 40px;
+    border: 1px solid #e7ecf1;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 12px 40px rgba(20,45,75,.055);
+}
+
+.form-heading {
+    margin-bottom: 28px;
+}
+
+.form-heading span {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: #bd8700;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.form-heading h2 {
+    margin-bottom: 9px;
+    color: var(--navy);
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.form-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 19px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.form-control {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #e3e9f0;
+    border-radius: 7px;
+    outline: none;
+    background: #fbfcfe;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    transition: .25s;
+}
+
+.form-control:focus {
+    border-color: var(--navy-light);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(18,62,104,.08);
+}
+
+.form-control::placeholder {
+    color: #9aa6b5;
+}
+
+textarea.form-control {
+    min-height: 135px;
+    resize: vertical;
+}
+
+.submit-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 23px;
+    padding: 16px 22px;
+    border: none;
+    border-radius: 7px;
+    background: var(--gold);
+    color: var(--navy-dark);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    background: var(--navy);
+    color: white;
+    box-shadow: 0 8px 20px rgba(9,39,71,.15);
+}
+
+.submit-btn:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.form-result {
+    display: none;
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: 7px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.form-result.success {
+    display: block;
+    border: 1px solid #b8e5c7;
+    background: #effaf2;
+    color: #176b35;
+}
+
+.form-result.error {
+    display: block;
+    border: 1px solid #f2c5c5;
+    background: #fff3f3;
+    color: #a52828;
+}
+
+.form-privacy {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+
+/* =========================
+   GOOGLE MAPS
+========================= */
+
+.location-section {
+    padding: 0 0 85px;
+    background: #f7f9fc;
+}
+
+.location-heading {
+    margin-bottom: 27px;
+    text-align: center;
+}
+
+.location-heading span {
+    color: #bd8700;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.location-heading h2 {
+    margin: 10px 0;
+    color: var(--navy);
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 800;
+}
+
+.location-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.map-container {
+    overflow: hidden;
+    border: 1px solid #e7ecf1;
+    border-radius: 13px;
+    background: white;
+    box-shadow: 0 10px 30px rgba(20,45,75,.06);
+}
+
+.map-container iframe {
+    display: block;
+    width: 100%;
+    height: 380px;
+    border: 0;
+}
+
+.map-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 24px;
+}
+
+.map-footer p {
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+.map-footer a {
+    flex-shrink: 0;
+}
+
+
+/* =========================
+   BOTTOM CTA
+========================= */
+
+.contact-bottom {
+    padding: 0 0 85px;
+    background: #f7f9fc;
+}
+
+.contact-bottom-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 30px 35px;
+    border: 1px solid #e7ecf1;
+    border-radius: 12px;
+    background: white;
+}
+
+.contact-bottom-card h3 {
+    margin-bottom: 7px;
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.contact-bottom-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.contact-bottom-card a {
+    flex-shrink: 0;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 850px) {
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-info {
+        order: 2;
+    }
+
+    .contact-form-card {
+        order: 1;
+    }
+
+}
+
+@media(max-width: 520px) {
+
+    .contact-hero {
+        padding: 125px 0 55px;
+    }
+
+    .contact-main {
+        padding: 55px 0;
+    }
+
+    .contact-form-card,
+    .contact-info {
+        padding: 25px 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .map-container iframe {
+        height: 290px;
+    }
+
+    .map-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .location-section {
+        padding-bottom: 55px;
+    }
+
+    .contact-bottom {
+        padding-bottom: 55px;
+    }
+
+    .contact-bottom-card {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 25px 20px;
+    }
+
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- =========================
+     HERO SECTION
+========================= -->
+
+<section class="contact-hero">
+
+    <div class="container contact-hero-content reveal">
+
+        <span class="hero-tag">
+            We Are Here To Help
+        </span>
+
+        <h1>Get In Touch</h1>
+
+        <p>
+            Have a question about admissions, academics or our school?
+            Send us a message. We would be happy to hear from you.
+        </p>
+
+        <div class="breadcrumb">
+            Home &nbsp; / &nbsp; Contact Us
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CONTACT INFORMATION + FORM
+========================= -->
+
+<section class="contact-main">
+
+    <div class="container contact-layout">
+
+
+        <!-- LEFT CONTACT INFORMATION -->
+
+        <div class="contact-info reveal-left">
+
+            <h2>Let's Connect</h2>
+
+            <p>
+                We welcome your questions, suggestions and enquiries.
+                Feel free to get in touch with our school.
+            </p>
+
+
+            <!-- ADDRESS -->
+
+            <div class="info-item">
+
+                <div class="info-icon">⌖</div>
+
+                <div>
+
+                    <h3>Our School Location</h3>
+
+                    <p>
+                        Jan Seva Shiksha Niketan<br>
+                        Mehnajpur, Azamgarh<br>
+                        Uttar Pradesh, India
+                    </p>
+
+                    <a
+                        class="map-link"
+                        href="https://www.google.com/maps/search/?api=1&query=Jan+Seva+Shiksha+Niketan+Mehnajpur+Azamgarh"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Get Directions →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ENQUIRY -->
+
+            <div class="info-item">
+
+                <div class="info-icon">✉</div>
+
+                <div>
+
+                    <h3>Send an Enquiry</h3>
+
+                    <p>
+                        Use our contact form to send your
+                        questions or suggestions directly to us.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- SCHOOL VISIT -->
+
+            <div class="info-item">
+
+                <div class="info-icon">▣</div>
+
+                <div>
+
+                    <h3>Visit Our School</h3>
+
+                    <p>
+                        Parents and visitors are welcome to
+                        contact the school for enquiries and visits.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="contact-note">
+
+                <strong>We value your feedback.</strong><br>
+
+                Every enquiry matters to us. Send your message
+                through the form and our school team can review it.
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT CONTACT FORM -->
+
+        <div class="contact-form-card reveal-right">
+
+            <div class="form-heading">
+
+                <span>Contact Form</span>
+
+                <h2>Send Us a Message</h2>
+
+                <p>
+                    Fill in the details below and submit your enquiry.
+                    Fields marked with * are required.
+                </p>
+
+            </div>
+
+
+            <!-- RESULT MESSAGE -->
+
+            <div
+                id="formResult"
+                class="form-result"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+
+            <!-- WEB3FORMS -->
+
+            <form id="contactForm">
+
+                <!-- Replace with your actual Web3Forms key -->
+                <input
+                    type="hidden"
+                    name="access_key"
+                    value="YOUR_WEB3FORMS_ACCESS_KEY"
+                >
+
+                <input
+                    type="hidden"
+                    name="subject"
+                    value="New Enquiry - Jan Seva Shiksha Niketan"
+                >
+
+                <input
+                    type="hidden"
+                    name="from_name"
+                    value="Jan Seva Shiksha Niketan Website"
+                >
+
+                <!-- Spam protection -->
+                <input
+                    type="checkbox"
+                    name="botcheck"
+                    style="display:none"
+                    tabindex="-1"
+                >
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Full Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            class="form-control"
+                            placeholder="Enter your full name"
+                            maxlength="100"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address *
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="form-control"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            class="form-control"
+                            placeholder="Enter phone number"
+                            maxlength="15"
+                            autocomplete="tel"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="enquiry_type">
+                            Enquiry Type *
+                        </label>
+
+                        <select
+                            id="enquiry_type"
+                            name="enquiry_type"
+                            class="form-control"
+                            required
+                        >
+
+                            <option value="">
+                                Select enquiry type
+                            </option>
+
+                            <option value="Admission Enquiry">
+                                Admission Enquiry
+                            </option>
+
+                            <option value="Academic Information">
+                                Academic Information
+                            </option>
+
+                            <option value="General Enquiry">
+                                General Enquiry
+                            </option>
+
+                            <option value="Suggestion">
+                                Suggestion
+                            </option>
+
+                            <option value="Feedback">
+                                Feedback
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label for="message">
+                            Your Message *
+                        </label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            class="form-control"
+                            placeholder="Write your message here..."
+                            rows="5"
+                            minlength="10"
+                            maxlength="3000"
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                    id="submitBtn"
+                >
+                    <span id="buttonText">
+                        Send Message →
+                    </span>
+                </button>
+
+
+                <p class="form-privacy">
+
+                    Your information will be used only to process
+                    your enquiry and respond to your message.
+
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     GOOGLE MAP LOCATION
+========================= -->
+
+<section class="location-section">
+
+    <div class="container">
+
+        <div class="location-heading reveal">
+
+            <span>Find Us</span>
+
+            <h2>Visit Our School</h2>
+
+            <p>
+                Find Jan Seva Shiksha Niketan, Mehnajpur
+                on Google Maps.
+            </p>
+
+        </div>
+
+
+        <div class="map-container reveal">
+
+            <iframe
+                src="https://maps.google.com/maps?q=Jan%20Seva%20Shiksha%20Niketan%20Mehnajpur%20Azamgarh&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                title="Jan Seva Shiksha Niketan Location"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+            ></iframe>
+
+
+            <div class="map-footer">
+
+                <p>
+                    Jan Seva Shiksha Niketan<br>
+                    Mehnajpur, Azamgarh, Uttar Pradesh
+                </p>
+
+                <a
+                    href="https://www.google.com/maps/search/?api=1&query=Jan+Seva+Shiksha+Niketan+Mehnajpur+Azamgarh"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn"
+                >
+                    Open in Google Maps →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     BOTTOM CTA
+========================= -->
+
+<section class="contact-bottom">
+
+    <div class="container">
+
+        <div class="contact-bottom-card reveal">
+
+            <div>
+
+                <h3>Every Question Deserves an Answer.</h3>
+
+                <p>
+                    Thank you for your interest in
+                    Jan Seva Shiksha Niketan, Mehnajpur.
+                </p>
+
+            </div>
+
+            <a
+                href="{% url 'website:home' %}"
+                class="btn"
+            >
+                Back to Home →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("contactForm");
+    const result = document.getElementById("formResult");
+    const submitBtn = document.getElementById("submitBtn");
+    const buttonText = document.getElementById("buttonText");
+
+
+    /* =========================
+       WEB3FORMS SUBMISSION
+    ========================= */
+
+    form.addEventListener("submit", async function (e) {
+
+        e.preventDefault();
+
+        if (!form.reportValidity()) {
+            return;
+        }
+
+
+        // Prevent repeated submissions
+        submitBtn.disabled = true;
+
+        buttonText.textContent = "Sending your message...";
+
+        result.className = "form-result";
+        result.textContent = "";
+
+
+        try {
+
+            const formData = new FormData(form);
+
+
+            const response = await fetch(
+                "https://api.web3forms.com/submit",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+
+            const data = await response.json();
+
+
+            if (response.ok && data.success) {
+
+                result.className = "form-result success";
+
+                result.textContent =
+                    "✓ Thank you! Your enquiry has been submitted successfully. We appreciate your message.";
+
+                form.reset();
+
+            } else {
+
+                throw new Error(
+                    data.message || "Unable to submit your enquiry. Please try again."
+                );
+
+            }
+
+        }
+
+        catch (error) {
+
+            result.className = "form-result error";
+
+            result.textContent =
+                "Sorry! " + (error.message || "Something went wrong. Please try again.");
+
+        }
+
+        finally {
+
+            submitBtn.disabled = false;
+
+            buttonText.textContent = "Send Message →";
+
+        }
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

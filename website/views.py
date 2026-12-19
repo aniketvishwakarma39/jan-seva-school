@@ -49,3 +49,6 @@ def contact(request):
 
 def developer(request):
     return render(request, 'public/developer.html')
+
+def contact(request):
+    return render(request, 'public/contact.html')
